@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://triseve.com/</loc></url>
-  <url><loc>https://triseve.com/products/creme-essentielle-333</loc></url>
-  <url><loc>https://triseve.com/products/la-creme-eclat</loc></url>
-  <url><loc>https://triseve.com/products/la-creme-calme</loc></url>
-  <url><loc>https://triseve.com/standards</loc></url>
-  <url><loc>https://triseve.com/the-bench</loc></url>
-  <url><loc>https://triseve.com/faq</loc></url>
+  <url><loc>https://www.triseve.com/</loc></url>
+  <url><loc>https://www.triseve.com/products/creme-essentielle-333</loc></url>
+  <url><loc>https://www.triseve.com/products/la-creme-calme</loc></url>
+  <url><loc>https://www.triseve.com/ingredients</loc></url>
+  <url><loc>https://www.triseve.com/the-bench</loc></url>
+  <url><loc>https://www.triseve.com/faq</loc></url>
+  <url><loc>https://www.triseve.com/legal/shipping-returns</loc></url>
+  <url><loc>https://www.triseve.com/legal/privacy</loc></url>
+  <url><loc>https://www.triseve.com/legal/terms</loc></url>
+  <url><loc>https://www.triseve.com/legal/accessibility</loc></url>
 </urlset>

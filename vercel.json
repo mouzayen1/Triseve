@@ -1,6 +1,10 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/standards", "destination": "/ingredients", "permanent": true },
+    { "source": "/products/la-creme-eclat", "destination": "/products/la-creme-calme", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(media|fonts|img)/(.*)",

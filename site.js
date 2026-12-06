@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  var BRAND_EMAIL = "drpepperandhookah@gmail.com"; /* TODO(launch): swap to brand mailbox */
+  var BRAND_EMAIL = "moceo@triseve.com";
 
   /* ----- mobile nav ----- */
   var navbtn = document.querySelector(".navbtn");
@@ -43,7 +43,6 @@
   var SUBJECTS = {
     "newsletter": "Join the list — Trisève",
     "reserve-333": "Reserve — La Crème Essentielle N° 333",
-    "waitlist-eclat": "Waitlist — La Crème Éclat",
     "waitlist-calme": "Waitlist — La Crème Calme"
   };
   document.querySelectorAll("form[data-capture]").forEach(function (form) {
@@ -113,6 +112,49 @@
       if (v.paused) v.play().catch(function () {}); else v.pause();
     });
   });
+
+  /* ----- quantity steppers ----- */
+  document.querySelectorAll(".qty").forEach(function (q) {
+    var input = q.querySelector("input");
+    q.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-qty]");
+      if (!b || !input) return;
+      var v = (parseInt(input.value, 10) || 1) + parseInt(b.getAttribute("data-qty"), 10);
+      input.value = Math.min(10, Math.max(1, v));
+    });
+  });
+
+  /* ----- add to bag -----
+     window.TRISEVE.addToCart(items) is provided by cart.js once Shopify is connected.
+     Until then, buttons show a clear message instead of doing nothing. */
+  window.TRISEVE = window.TRISEVE || {};
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-add],[data-add-both]");
+    if (!btn) return;
+    var scope = btn.closest(".buy__act, .bundle__cta, .sticky-buy") || document;
+    var msg = scope.querySelector("[data-add-msg]") || document.querySelector("[data-add-msg]");
+    var qtyInput = document.querySelector("[data-qty-input]");
+    var qty = qtyInput ? Math.min(10, Math.max(1, parseInt(qtyInput.value, 10) || 1)) : 1;
+    var items = btn.hasAttribute("data-add-both")
+      ? [{ slug: "creme-essentielle-333", qty: 1 }, { slug: "la-creme-calme", qty: 1 }]
+      : [{ slug: btn.getAttribute("data-add"), qty: qty }];
+    if (typeof window.TRISEVE.addToCart === "function") {
+      window.TRISEVE.addToCart(items, msg);
+    } else if (msg) {
+      msg.textContent = "Checkout is being connected. Join the list below and we’ll email you the moment it opens.";
+    }
+  });
+
+  /* ----- sticky mobile buy bar ----- */
+  var sticky = document.querySelector("[data-sticky]");
+  var buy = document.getElementById("buy");
+  if (sticky && buy && "IntersectionObserver" in window) {
+    sticky.hidden = false;
+    new IntersectionObserver(function (entries) {
+      var out = !entries[0].isIntersecting && entries[0].boundingClientRect.top < 0;
+      sticky.classList.toggle("show", out);
+    }).observe(buy);
+  }
 
   /* ----- year ----- */
   document.querySelectorAll("[data-year]").forEach(function (el) {
