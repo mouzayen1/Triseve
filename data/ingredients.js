@@ -26,7 +26,7 @@ const ingredients = {
     does: "A feather-light emollient that gives the cream its glide and a clean, dry-down finish. It is why the cream disappears into skin instead of sitting on it.",
     replaces: "Dimethicone and cyclomethicone (silicones)",
     note: "The name sounds industrial. It is a sugarcane-derived alkane, not mineral oil or a silicone.",
-    verify: ["Confirm supplier grade is sugarcane-derived hemisqualane (e.g. Neossance Hemisqualane) and keep the spec sheet on file."],
+    verify: ["Supplier: MakingCosmetics Squalane Light (Amazon B0H2K8HWS2): sugarcane, spec + SDS on file. Keep any Beautifully Bamboo bottle (no lot/CoA) out of selling batches."],
     decl: ["C13-15 Alkane"],
   },
   montanov: {
@@ -96,11 +96,11 @@ const ingredients = {
     decl: ["Sodium Phytate"],
   },
   squalane: {
-    inci: "Squalane", common: "plant squalane", origin: "Plant", role: "Seal",
-    from: "Plant-derived (olive or sugarcane), never shark.",
+    inci: "Squalane", common: "olive squalane", origin: "Plant", role: "Seal",
+    from: "Olive-derived squalane. Never shark.",
     does: "A stable cousin of squalene, a lipid your skin makes itself. It softens and seals in moisture without a greasy film.",
     replaces: "Mineral oil and petrolatum",
-    verify: ["Confirm plant source (olive vs sugarcane) with supplier and keep the spec sheet."],
+    verify: ["OPO Squalane (Amazon B08WHPT6SQ), label Squalane / Olea Europaea. Confirm the bottle in use is OPO (olive). Consumer repack with no lot CoA: swap for a documented grade before the challenge-test batch."],
     decl: ["Squalane"],
   },
   panthenol: {
@@ -110,11 +110,11 @@ const ingredients = {
     decl: ["Panthenol"],
   },
   propanediol: {
-    inci: "Propanediol", common: "bio-based glycol", origin: "Naturally derived", role: "Hydrate",
-    from: "Made from fermented plant sugar (corn glucose).",
+    inci: "Propanediol", common: "propanediol 1,3", origin: "Lab-made", role: "Hydrate",
+    from: "A glycol used as a humectant and carrier. Many cosmetic grades are made by fermenting plant sugar.",
     does: "A humectant and carrier that helps skin feel hydrated and helps the active ingredients spread smoothly.",
     replaces: "Propylene glycol and butylene glycol (petroleum-derived)",
-    verify: ["Confirm purchased grade is the bio-based (fermentation) propanediol, not petrochemical."],
+    verify: ["Talsen Chemicals (Amazon), origin not stated. Badge set to Lab-made with no corn/fermentation claim until Talsen or the label confirms; then restore Naturally derived + fermented corn sugar copy."],
     decl: ["Propanediol"],
   },
   glycerin: {
@@ -156,7 +156,7 @@ const ingredients = {
   },
   oat: {
     inci: "Avena Sativa (Oat) Kernel Oil", common: "oat kernel oil", origin: "Plant", role: "Comfort",
-    from: "Pressed oat kernels.",
+    from: "Extracted from oat kernels (ethanol extraction), unrefined.",
     does: "A gentle oat-derived oil traditionally used to leave dry skin feeling comforted and soft.",
     replaces: "Mineral oil",
     note: "Derived from oats. If you have an oat sensitivity, patch-test first.",
@@ -174,14 +174,14 @@ const ingredients = {
     from: "Mixed tocopherols, typically from vegetable oils.",
     does: "An antioxidant that protects the plant oils in the jar from going stale, in place of synthetic BHT.",
     replaces: "BHT and BHA",
-    verify: ["Confirm source (often soy) if making allergen statements."],
+    verify: ["Dr. Adorable T-50 (Amazon): 50% tocopherols in a carrier oil. READ THE BOTTLE: if soybean, add Glycine Soja (Soybean) Oil to decl (tail) and make no soy-free statement; if sunflower, add Helianthus Annuus (Sunflower) Seed Oil."],
     decl: ["Tocopherol"],
   },
   sodiumpca: {
     inci: "Sodium PCA", common: "sodium PCA", origin: "Naturally derived", role: "Hydrate",
     from: "The sodium salt of pyroglutamic acid, derived from glutamic acid.",
     does: "A component of skin's own natural moisturizing factor. Helps skin hold on to water.",
-    verify: ["The 50% solution may contain a preservative — confirm supplier INCI for the solution."],
+    verify: ["Dermaskin Labs (Amazon), composition unpublished. Read the label for preservative and concentration; any preservative must be declared."],
     decl: ["Sodium PCA"],
   },
   sclerotium: {
@@ -194,11 +194,11 @@ const ingredients = {
   },
   microsilica: {
     inci: "HDI/Trimethylol Hexyllactone Crosspolymer, Silica", common: "MicroSilica spheres", origin: "Lab-made", role: "Soft-focus",
-    from: "Tiny engineered silica beads. Synthetic, so we do not call them natural.",
+    from: "A lab-made polyurethane powder with silica. Synthetic, so we do not call it natural.",
     does: "A trace of soft-focus powder that gives a smooth, velvety finish and reduces shine.",
     replaces: "Silicone elastomer powders",
-    note: "Silica is a mineral and this ingredient is not a silicone.",
-    verify: ["Lotioncrafter page was unreadable — confirm exact INCI of the MicroSilica product purchased (reported as HDI/Trimethylol Hexyllactone Crosspolymer + Silica)."],
+    note: "It is not a silicone.",
+    verify: ["Lotioncrafter MicroSilica Spheres: INCI HDI/Trimethylol Hexyllactone Crosspolymer (and) Silica per spec sheet. Open decision: keep, or switch to plain spherical Silica."],
     decl: ["HDI/Trimethylol Hexyllactone Crosspolymer", "Silica"],
   },
   hyaluronate: {
@@ -210,12 +210,12 @@ const ingredients = {
   },
   // —— Crème Calme only ——
   rosehip: {
-    inci: "Rosa Canina Fruit Oil", common: "rosehip seed oil", origin: "Plant", role: "Nourish",
+    inci: "Rosa Canina Seed Oil", common: "rosehip seed oil", origin: "Plant", role: "Nourish",
     from: "Cold-pressed rosehip seeds.",
     does: "A light, fast-absorbing plant oil that leaves skin feeling soft and conditioned.",
     replaces: "Mineral oil",
-    verify: ["Species/INCI varies (Rosa Canina Fruit Oil vs Rosa Rubiginosa Seed Oil) — check the CoA for the oil purchased."],
-    decl: ["Rosa Canina Fruit Oil"],
+    verify: ["Bulk Naturals Virgin rosehip, seed-pressed Rosa canina (Chile). INCI set to Rosa Canina Seed Oil; confirm against the lot CoA and use exactly what it says."],
+    decl: ["Rosa Canina Seed Oil"],
   },
   allantoin: {
     inci: "Allantoin", common: "allantoin", origin: "Lab-made", role: "Comfort",
@@ -236,7 +236,7 @@ const ingredients = {
     from: "Skin-identical ceramides made by fermentation and lab synthesis. We do not call them natural.",
     does: "The same lipids found between your skin cells, the mortar in the brick-and-mortar structure of the skin barrier. Help skin feel comfortable, smooth and resilient.",
     note: "This complex is supplied pre-preserved, so it brings a small amount of phenoxyethanol and ethylhexylglycerin into the jar. They are not part of our own fermentation-based preservation system, and we list them in full. Cholesterol here is non-animal (vegetal-derived, semi-synthetic).",
-    verify: ["Phenoxyethanol + Ethylhexylglycerin are disclosed on the basis of the Making Cosmetics 'Ceramide Complex' INCI and the store's existing Calme copy. Confirm the purchased product/lot INCI matches; if it is Evonik SK-Influx instead, the declaration changes (and older SK-Influx MB reportedly contains parabens).",
+    verify: ["Lotioncrafter Ceramide Complex page + spec: preservative Phenoxyethanol and Ethylhexylglycerin; RSPO Mass Balance palm derivative. Confirm lot INCI matches.",
              "Calme must NEVER carry 'phenoxyethanol-free' or 'paraben-free' claims."],
     decl: ["Sodium Lauroyl Lactylate", "Ceramide NP", "Phenoxyethanol", "Ceramide AP", "Phytosphingosine", "Cholesterol", "Ethylhexylglycerin", "Carbomer", "Xanthan Gum", "Ceramide EOP"],
   },
@@ -244,7 +244,7 @@ const ingredients = {
     inci: "Centella Asiatica Extract", common: "centella asiatica (“cica”)", origin: "Plant", role: "Soothe",
     from: "Extract of the centella herb.",
     does: "The botanical behind the “cica” category: a herb long used to leave stressed-looking skin feeling settled.",
-    verify: ["Powder may carry a carrier (e.g. maltodextrin) that must be declared — check spec sheet."],
+    verify: ["MAYKER powder (Amazon B0F3HGSR9T). Check the bag for a carrier (e.g. maltodextrin); declare it if present."],
     decl: ["Centella Asiatica Extract"],
   },
 };

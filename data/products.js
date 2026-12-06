@@ -37,7 +37,7 @@ const products = {
       ["Is it silicone-free?", "Yes. The silky glide comes from plant-derived esters and a sugarcane-derived alkane, not dimethicone or other silicones. The tiny amount of soft-focus powder is a silica-based bead, and it is not a silicone."],
       ["Can I use it on my face?", "It is formulated as a hand and body cream. For your face, La Crème Calme is built for it."],
       ["Is it suitable during pregnancy?", "Every ingredient is listed on this page so you and your provider can review the full list together. As with any skincare during pregnancy, check with your provider. We will never make that call for you."],
-      ["How long does a jar last?", "With daily hand use plus a few body applications a week, a jar typically lasts several weeks. Once opened, use within six months."],
+      ["How long does a jar last?", "With daily hand use plus a few body applications a week, a jar typically lasts several weeks."],
     ],
   },
 
@@ -73,7 +73,7 @@ const products = {
       ["What are ceramides?", "Lipids found naturally between skin cells. In a cream they help skin feel comfortable, smooth and resilient. Ours are skin-identical and made by fermentation and lab synthesis, so we do not call them natural."],
       ["Does Crème Calme contain phenoxyethanol?", "Our own preservation system is fermentation-based. The ceramide complex we use is supplied pre-preserved, so a small amount of phenoxyethanol and ethylhexylglycerin comes into the jar with it, and both are listed in the ingredients. If you avoid phenoxyethanol, N° 333 does not contain it."],
       ["Does it contain oat or salicylate-type ingredients?", "It contains oat kernel oil and aspen bark extract, which naturally contains salicylate-type compounds. If you are sensitive to either, patch-test first."],
-      ["How long does a jar last?", "With daily face and neck use, a jar typically lasts one to two months. Once opened, use within six months."],
+      ["How long does a jar last?", "With daily face and neck use, a jar typically lasts one to two months."],
     ],
   },
 };
