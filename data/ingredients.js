@@ -52,7 +52,7 @@ const ingredients = {
     from: "Lactobacillus fermented in a defined medium.",
     does: "Part of a fermentation-based preservation system that keeps every jar fresh and protected, in place of parabens or phenoxyethanol.",
     replaces: "Parabens and phenoxyethanol",
-    verify: ["Supplier page notes lysozyme is used to lyse the cells. Lysozyme is commonly egg-derived — confirm origin in writing with Active Micro Technologies BEFORE using 'no animal-derived' or 'halal-conscious' language.",
+    verify: ["Supplier page notes lysozyme is used to lyse the cells. Lysozyme is commonly egg-derived — confirm origin in writing with Active Micro Technologies BEFORE using any 'no animal-derived' or vegan language.",
              "One search result listed hexylene glycol / caprylyl glycol as solvent on a sibling grade — get written INCI confirmation for Leucidal SF Max; any glycols must appear on the label."],
     decl: ["Lactobacillus Ferment"],
   },
@@ -122,7 +122,7 @@ const ingredients = {
     from: "Plant oils. Never tallow.",
     does: "The workhorse humectant: pulls water into the top layers of skin so softness lasts past the first hour.",
     replaces: "Petroleum-derived glycols",
-    verify: ["Feedstock (palm / coconut / soy / rapeseed) unconfirmed — get supplier statement for halal-conscious and palm-sourcing claims."],
+    verify: ["Feedstock (palm / coconut / soy / rapeseed) unconfirmed — get supplier statement before any palm-sourcing claim."],
     decl: ["Glycerin"],
   },
   cococaprylate: {

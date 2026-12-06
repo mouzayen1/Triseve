@@ -357,7 +357,6 @@ ${COMPARE.map(([a, b, c]) => `          <tr><th scope="row">${esc(a)}</th><td>${
     <div class="rv"><p class="eyebrow">On the word “natural”</p><h2>Naturally derived, not “all natural”.</h2></div>
     <div class="rv">
       <p class="lede">“Natural” and “non-toxic” have no regulated meaning on a skincare label, so we don’t build our claims on them. We say where an ingredient comes from: plant, fermentation, naturally derived, or lab-made. Some of the best-performing ingredients in skincare, like panthenol, ceramides and allantoin, are made in a lab, and we label them that way.</p>
-      <p style="color:var(--bone-ink-soft)">We say <em>halal-conscious</em> rather than <em>halal-certified</em>, because we have not completed third-party certification.</p>
     </div>
   </div>
 </section>
