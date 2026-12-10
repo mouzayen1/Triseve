@@ -6,6 +6,7 @@
  * at set limits. We never call them "toxic". State the real reason: what it is made from, what it does
  * and does not do for skin, and any restriction a regulator has actually put on it.
  *
+ *   swap     : 2-5 words, what we use (shown in the swap row)
  *   name     : heading
  *   examples : how it reads on a label
  *   what     : what it is, in plain words
@@ -17,6 +18,7 @@
  */
 module.exports = {
   silicones: {
+    swap: "Sugarcane and plant oils",
     name: "Silicones", examples: "Dimethicone, cyclomethicone, cyclopentasiloxane", job: "Silky glide", scope: "both",
     what: "Synthetic polymers made from silicon and oxygen. They are made in a factory and do not come from plants.",
     why: "They are cheap and make any lotion feel instantly silky.",
@@ -25,6 +27,7 @@ module.exports = {
     ours: "Hemisqualane (a light oil from sugarcane), isoamyl laurate and coco-caprylate (light oils made from plant fatty acids)",
   },
   peg: {
+    swap: "A plant-and-sugar emulsifier",
     name: "PEG emulsifiers", examples: "PEG-100 stearate, Ceteareth-20, anything with “PEG” or “-eth”", job: "Holding oil and water together", scope: "both",
     what: "Emulsifiers made by reacting ingredients with ethylene oxide, a petroleum-based gas.",
     why: "They are a cheap, easy way to blend oil and water into a cream.",
@@ -33,6 +36,7 @@ module.exports = {
     ours: "Montanov 202, an emulsifier made from plant fatty alcohols and sugar",
   },
   mineraloil: {
+    swap: "Olive squalane, shea and plant oils",
     name: "Mineral oil & petrolatum", examples: "Mineral oil, paraffinum liquidum, petrolatum, petroleum jelly", job: "Sealing in moisture", scope: "both",
     what: "Oils and jellies refined from crude oil.",
     why: "They are very cheap and very good at sealing water in.",
@@ -41,6 +45,7 @@ module.exports = {
     ours: "Olive squalane, shea butter, castor oil, sunflower oil and jojoba oil",
   },
   parabens: {
+    swap: "Ferments and aspen bark",
     name: "Parabens & phenoxyethanol", examples: "Methylparaben, propylparaben, butylparaben, phenoxyethanol", job: "Preservation", scope: "333",
     what: "Synthetic preservatives. They stop bacteria and mold growing in a cream.",
     why: "They are cheap and effective, and a little goes a long way.",
@@ -49,6 +54,7 @@ module.exports = {
     ours: "Lactobacillus ferments, aspen bark extract and gluconolactone",
   },
   fragrance: {
+    swap: "Nothing. Fragrance-free",
     name: "Synthetic fragrance", examples: "Fragrance, parfum, aroma", job: "Scent", scope: "both",
     what: "A scent blend. One word on the label can stand for dozens of separate chemicals.",
     why: "It makes a product smell nice and hides the natural smell of the raw ingredients.",
@@ -57,6 +63,7 @@ module.exports = {
     ours: "Nothing. The creams are fragrance-free, not masked",
   },
   dyes: {
+    swap: "Nothing. No color added",
     name: "Synthetic dyes", examples: "FD&C or D&C colors, CI numbers", job: "Color", scope: "both",
     what: "Colorants, most of them made from petroleum.",
     why: "They make a cream look whiter, richer or more appealing.",
@@ -65,6 +72,7 @@ module.exports = {
     ours: "Nothing. The cream is the color its ingredients make it",
   },
   bht: {
+    swap: "Vitamin E",
     name: "BHT & BHA", examples: "Butylated hydroxytoluene, butylated hydroxyanisole", job: "Keeping oils fresh", scope: "both",
     what: "Synthetic antioxidants made from petroleum. They stop oils from going rancid.",
     why: "They are cheap and very stable.",
@@ -73,6 +81,7 @@ module.exports = {
     ours: "Vitamin E (tocopherol)",
   },
   edta: {
+    swap: "Sodium phytate, from rice bran",
     name: "EDTA", examples: "Disodium EDTA, tetrasodium EDTA", job: "Keeping the formula stable", scope: "both",
     what: "A synthetic ingredient that locks up metal traces so a formula does not spoil.",
     why: "It is cheap and it works in almost any formula.",
@@ -81,6 +90,7 @@ module.exports = {
     ours: "Sodium phytate, from rice and corn bran",
   },
   glycols: {
+    swap: "Vegetable glycerin",
     name: "Propylene glycol & butylene glycol", examples: "Propylene glycol, butylene glycol", job: "Drawing in water", scope: "both",
     what: "Moisture-attracting liquids, usually made from petroleum.",
     why: "They are cheap humectants and help ingredients dissolve.",

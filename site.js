@@ -161,3 +161,30 @@
     el.textContent = String(new Date().getFullYear());
   });
 })();
+
+/* Ingredients: filter by cream, and open the card or swap row named in the URL hash */
+(function () {
+  var btns = document.querySelectorAll(".ifilter [data-filter]");
+  btns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var f = btn.getAttribute("data-filter");
+      btns.forEach(function (x) { x.classList.toggle("is-on", x === btn); x.setAttribute("aria-pressed", x === btn ? "true" : "false"); });
+      document.querySelectorAll(".igroup").forEach(function (g) {
+        var any = false;
+        g.querySelectorAll(".ic").forEach(function (c) {
+          var show = f === "all" || (c.getAttribute("data-in") || "").split(" ").indexOf(f) > -1;
+          c.hidden = !show; if (show) any = true;
+        });
+        g.hidden = !any;
+      });
+    });
+  });
+  function openHash() {
+    if (!location.hash) return;
+    var el;
+    try { el = document.querySelector(location.hash); } catch (e) { return; }
+    if (el && el.tagName === "DETAILS") { el.open = true; el.scrollIntoView({ block: "center" }); }
+  }
+  window.addEventListener("hashchange", openHash);
+  openHash();
+})();
