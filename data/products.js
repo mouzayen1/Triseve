@@ -34,7 +34,7 @@ const products = {
     faq: [
       ["What does it actually feel like?", "Silky and cushioned going on, absorbed in about a minute. The finish is soft-matte: conditioned skin, not coated skin."],
       ["Is it really fragrance-free, or just “unscented”?", "Truly fragrance-free. There is no perfume and no masking fragrance. You may notice the faint, natural scent of the plant oils themselves, which fades on skin."],
-      ["Is it silicone-free?", "Yes. The silky glide comes from hemisqualane (a light oil from sugarcane), isoamyl laurate and coco-caprylate (light oils made from plant fatty acids), not dimethicone or other silicones. The tiny amount of soft-focus powder, MicroSilica, is a lab-made silica bead, and it is not a silicone."],
+      ["Is it silicone-free?", "Yes. The silky glide comes from hemisqualane (a light oil from sugarcane), isoamyl laurate and coco-caprylate (light oils made from plant fatty acids), not dimethicone or other silicones. The tiny amount of soft-focus powder, MicroSilica, contains silica, which is a mineral and not a silicone."],
       ["Can I use it on my face?", "It is formulated as a hand and body cream. For your face, La Crème Calme is built for it."],
       ["Is it suitable during pregnancy?", "Every ingredient is listed on this page so you and your provider can review the full list together. As with any skincare during pregnancy, check with your provider. We will never make that call for you."],
       ["How long does a jar last?", "With daily hand use plus a few body applications a week, a jar typically lasts several weeks."],
@@ -70,7 +70,7 @@ const products = {
       ["Who is it for?", "Anyone who wants a gentle, fragrance-free daily face cream. It was formulated for skin that feels dry, tight or easily irritated."],
       ["Is it safe for sensitive skin or during pregnancy?", "Every ingredient is listed on this page, so you or your provider can review the full list. Patch-test if you have known sensitivities, and ask your provider about pregnancy. We will not make that call for you."],
       ["Is it silicone-free?", "Yes. The silky feel comes from plant-derived esters and a sugarcane-derived alkane, not silicones. The small amount of soft-focus powder is a silica-based bead and is not a silicone."],
-      ["What are ceramides?", "Lipids found naturally between skin cells. In a cream they help skin feel comfortable, smooth and resilient. Ours are skin-identical and made by fermentation and lab synthesis, so we do not call them natural."],
+      ["What are ceramides?", "Lipids found naturally between skin cells. In a cream they help skin feel comfortable, smooth and resilient. Ours are skin-identical: made to match the ceramides already in your skin, so skin recognizes them."],
       ["Does Crème Calme contain phenoxyethanol?", "Our own preservation system is fermentation-based. The ceramide complex we use is supplied pre-preserved, so a small amount of phenoxyethanol and ethylhexylglycerin comes into the jar with it, and both are listed in the ingredients. If you avoid phenoxyethanol, N° 333 does not contain it."],
       ["Does it contain oat or salicylate-type ingredients?", "It contains oat kernel oil and aspen bark extract, which naturally contains salicylate-type compounds. If you are sensitive to either, patch-test first."],
       ["How long does a jar last?", "With daily face and neck use, a jar typically lasts one to two months."],

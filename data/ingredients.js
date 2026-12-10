@@ -6,8 +6,10 @@
  * Public fields : inci, origin (here); common, plain, what, from, does, replaces, note live in data/plain.js
  * Internal field: verify[]  → NOT rendered; printed by the build as a pre-launch checklist.
  *
- * origin labels (shown publicly, on purpose — we say what is plant, ferment, naturally derived, or lab-made):
- *   "Plant" · "Ferment" · "Naturally derived" · "Lab-made"
+ * origin labels (shown publicly, on purpose — we say what is plant, ferment, naturally derived, or made to match nature):
+ *   "Plant" · "Ferment" · "Naturally derived" · "Nature-identical" (exact copy of a molecule found in nature)
+ *   "Skin-identical" (exact copy of a molecule found in skin) · "Precision-made" (synthetic, no natural twin).
+ *   Never use these three badges to imply an ingredient is natural or plant-derived.
  *
  * Wording rules: cosmetic claims only (moisturizes, softens, conditions). Never "all natural" or "non-toxic".
  */
@@ -68,12 +70,12 @@ const ingredients = {
     decl: ["Squalane"],
   },
   panthenol: {
-    inci: "Panthenol", common: "pro-vitamin B5", origin: "Lab-made", role: "Comfort",
+    inci: "Panthenol", common: "pro-vitamin B5", origin: "Nature-identical", role: "Comfort",
     decl: ["Panthenol"],
   },
   propanediol: {
-    inci: "Propanediol", common: "propanediol 1,3", origin: "Lab-made", role: "Hydrate",
-    verify: ["Talsen Chemicals (Amazon), origin not stated. Badge set to Lab-made with no corn/fermentation claim until Talsen or the label confirms; then restore Naturally derived + fermented corn sugar copy."],
+    inci: "Propanediol", common: "propanediol 1,3", origin: "Precision-made", role: "Hydrate",
+    verify: ["Talsen Chemicals (Amazon), origin not stated. Badge set to Precision-made with no corn/fermentation claim until Talsen or the label confirms; then restore Naturally derived + fermented corn sugar copy."],
     decl: ["Propanediol"],
   },
   glycerin: {
@@ -122,7 +124,7 @@ const ingredients = {
     decl: ["Sclerotium Gum"],
   },
   microsilica: {
-    inci: "HDI/Trimethylol Hexyllactone Crosspolymer, Silica", common: "MicroSilica spheres", origin: "Lab-made", role: "Soft-focus",
+    inci: "HDI/Trimethylol Hexyllactone Crosspolymer, Silica", common: "MicroSilica spheres", origin: "Precision-made", role: "Soft-focus",
     verify: ["Lotioncrafter MicroSilica Spheres: INCI HDI/Trimethylol Hexyllactone Crosspolymer (and) Silica per spec sheet. Open decision: keep, or switch to plain spherical Silica."],
     decl: ["HDI/Trimethylol Hexyllactone Crosspolymer", "Silica"],
   },
@@ -138,7 +140,7 @@ const ingredients = {
     decl: ["Rosa Canina Seed Oil"],
   },
   allantoin: {
-    inci: "Allantoin", common: "allantoin", origin: "Lab-made", role: "Comfort",
+    inci: "Allantoin", common: "allantoin", origin: "Nature-identical", role: "Comfort",
     verify: ["Confirm origin with supplier; 'plant-derived' only if stated in writing."],
     decl: ["Allantoin"],
   },
@@ -148,7 +150,7 @@ const ingredients = {
     decl: ["Beta Glucan", "1,2-Hexanediol", "Pentylene Glycol"],
   },
   ceramides: {
-    inci: "Ceramide NP, Ceramide AP, Ceramide EOP, Phytosphingosine, Cholesterol, Sodium Lauroyl Lactylate, Phenoxyethanol, Ethylhexylglycerin, Carbomer, Xanthan Gum", common: "ceramide complex", origin: "Lab-made", role: "Repair",
+    inci: "Ceramide NP, Ceramide AP, Ceramide EOP, Phytosphingosine, Cholesterol, Sodium Lauroyl Lactylate, Phenoxyethanol, Ethylhexylglycerin, Carbomer, Xanthan Gum", common: "ceramide complex", origin: "Skin-identical", role: "Repair",
     verify: ["Lotioncrafter Ceramide Complex page + spec: preservative Phenoxyethanol and Ethylhexylglycerin; RSPO Mass Balance palm derivative. Confirm lot INCI matches.",
              "Calme must NEVER carry 'phenoxyethanol-free' or 'paraben-free' claims."],
     decl: ["Sodium Lauroyl Lactylate", "Ceramide NP", "Phenoxyethanol", "Ceramide AP", "Phytosphingosine", "Cholesterol", "Ethylhexylglycerin", "Carbomer", "Xanthan Gum", "Ceramide EOP"],

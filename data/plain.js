@@ -38,14 +38,14 @@ module.exports = {
   isoamyl: {
     common: "Isoamyl laurate", plain: "A light, silky oil made from plant fatty acids",
     what: "A thin, silky oil. The long name just describes how it is built: a fatty acid from plant oil joined to an alcohol made from plant sugar.",
-    from: "Lauric acid from plant oils (the coconut and palm-kernel family) and an alcohol made from fermented sugar. The two are joined in a lab.",
+    from: "Lauric acid from plant oils (the coconut and palm-kernel family) and an alcohol made from fermented sugar. The two are then joined together.",
     does: "It gives the smooth slip people expect from silicones. The difference is that it sinks in and softens skin instead of coating it.",
     avoid: "silicones",
   },
   cococaprylate: {
     common: "Coco-caprylate/caprate", plain: "A fast-spreading, light oil made from plant fatty acids",
     what: "A very light oil that spreads easily. It is built from fatty acids and a fatty alcohol that both come from plant oils.",
-    from: "Plant oils from the coconut and palm-kernel family. The parts are joined in a lab.",
+    from: "Plant oils from the coconut and palm-kernel family. The parts are then joined together.",
     does: "It helps the cream spread in one pass and gives that silky first touch, with no greasy after-feel.",
     avoid: "silicones",
   },
@@ -98,15 +98,15 @@ module.exports = {
     avoid: "mineraloil",
   },
   panthenol: {
-    common: "Panthenol", plain: "Vitamin B5, made in a lab",
+    common: "Panthenol", plain: "Pro-vitamin B5, a skin-care classic",
     what: "Pro-vitamin B5. It turns into vitamin B5 in your skin, and it attracts water and holds on to it.",
-    from: "Made in a lab as an exact copy of the natural molecule. We do not call it natural.",
+    from: "Nature-identical: made to match vitamin B5 exactly, so it is pure and the same in every jar.",
     does: "It helps skin hold on to water, so it feels comfortable and soft between washes.",
   },
   propanediol: {
     common: "Propanediol", plain: "A light liquid that pulls water into skin",
     what: "A clear, light liquid. It is a humectant, which means it attracts water. It also helps the other ingredients spread evenly.",
-    from: "Made in a lab. Many grades of it start from fermented plant sugar.",
+    from: "Precision-made for purity. Many grades of it start from fermented plant sugar.",
     does: "It helps your skin feel hydrated and helps the cream go on smoothly.",
     avoid: "glycols",
   },
@@ -175,7 +175,7 @@ module.exports = {
   microsilica: {
     common: "MicroSilica spheres", plain: "A soft-focus powder for a velvety finish",
     what: "Microscopic, soft, round beads. They are silica (the mineral in sand) on a polyurethane base. On a label: HDI/Trimethylol Hexyllactone Crosspolymer and Silica.",
-    from: "Made in a lab. We do not call it natural.",
+    from: "Precision-made, so every bead is the same size and shape. That uniformity is what gives the smooth finish.",
     does: "A tiny amount gives the cream its velvety, soft-matte finish and reduces shine.",
     note: "Silica is not silicone. They sound alike, but silica is a mineral and silicones are synthetic oils and rubbers.",
   },
@@ -194,9 +194,9 @@ module.exports = {
     avoid: "mineraloil",
   },
   allantoin: {
-    common: "Allantoin", plain: "A soothing skin conditioner, made in a lab",
+    common: "Allantoin", plain: "A soothing skin conditioner, identical to the one in comfrey",
     what: "A gentle, soothing ingredient. It is an exact copy of a compound found in the comfrey plant.",
-    from: "Made in a lab. We do not call it natural.",
+    from: "Nature-identical: the same molecule the comfrey plant makes, produced pure. That way you get the soothing part without the rest of the plant.",
     does: "It leaves skin feeling smooth and calm.",
   },
   betaglucan: {
@@ -206,9 +206,9 @@ module.exports = {
     does: "It moisturizes and leaves skin that feels reactive calm and comfortable.",
   },
   ceramides: {
-    common: "Ceramide complex", plain: "The fats that sit between your skin cells, rebuilt in a lab",
+    common: "Ceramide complex", plain: "The same fats that sit between your skin cells",
     what: "Picture your skin as a brick wall. The cells are the bricks, and ceramides are the mortar between them. This blend supplies ceramides along with cholesterol and phytosphingosine, two other fats found in that mortar.",
-    from: "Made by fermentation and in a lab, as copies of the fats in skin. We do not call it natural.",
+    from: "Skin-identical: made by fermentation and careful synthesis to match the ceramides already in your skin, so skin recognizes them.",
     does: "It helps skin feel comfortable, smooth and resilient.",
     note: "This blend comes already preserved, so it brings a small amount of phenoxyethanol and ethylhexylglycerin into Crème Calme, plus a trace of the thickeners carbomer and xanthan gum. We list every one of them.",
   },

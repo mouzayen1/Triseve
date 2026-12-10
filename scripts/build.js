@@ -192,7 +192,7 @@ function productPage(slug) {
   <div class="wrap">
     <p class="eyebrow">The dossier · formulated in the open</p>
     <h2 style="max-width:22ch">${c.order.length} lines. Every one explained, every source named.</h2>
-    <p class="lede" style="margin-bottom:44px">This is the entire formula, in the order it appears on the jar. Where we use a branded blend, it is shown as one line with its full INCI names. Nothing is hidden behind “fragrance”, and we say plainly when an ingredient is lab-made.</p>
+    <p class="lede" style="margin-bottom:44px">This is the entire formula, in the order it appears on the jar. Where we use a branded blend, it is shown as one line with its full INCI names. Nothing is hidden behind “fragrance”, and every ingredient is explained in plain words.</p>
     <div class="dossier rv">
       <div class="dossier__head"><span class="t">Full formula · ${esc(c.number)}</span><span class="s">the whole jar, line by line</span></div>
 ${dossierRows(c)}
@@ -275,8 +275,8 @@ function ingredientsPage() {
   const ids = Object.keys(used).sort((a, b) => ingredients[a].common.localeCompare(ingredients[b].common));
 
   const faq = [
-    ["What makes Trisève different from other lotions?", "Trisève creams are formulated without silicones, PEG emulsifiers, mineral oil, petrolatum and synthetic fragrance. Every ingredient is published with its job and source, and we say plainly which ingredients are lab-made."],
-    ["Are Trisève creams natural?", "We say “naturally derived” and “plant-based” where that is accurate, and we label what is lab-made (panthenol, allantoin, ceramides and the soft-focus powder). We do not use “all natural” or “non-toxic”, because those words have no regulated meaning."],
+    ["What makes Trisève different from other lotions?", "Trisève creams are formulated without silicones, PEG emulsifiers, mineral oil, petrolatum and synthetic fragrance. Every ingredient is published with its job and source, and each one is labeled as plant, ferment, naturally derived, nature-identical or skin-identical."],
+    ["Are Trisève creams natural?", "We say “naturally derived” and “plant-based” where that is accurate, Most of each cream is plant oils, ferments and naturally derived ingredients. A few are nature-identical or skin-identical: panthenol (pro-vitamin B5), allantoin and ceramides are made to match molecules found in nature and in your own skin, which keeps them pure and consistent. We do not use “all natural” or “non-toxic”, because those words have no regulated meaning."],
     ["Do Trisève creams contain silicones?", "No. The silky feel comes from hemisqualane (a light oil from sugarcane), isoamyl laurate and coco-caprylate (light oils made from plant fatty acids). The small amount of soft-focus powder, MicroSilica, contains silica, which is a mineral and not a silicone."],
     ["Is dimethicone bad for your skin?", avoid.silicones.concern],
     ["Is mineral oil bad for your skin?", avoid.mineraloil.concern],
@@ -347,9 +347,9 @@ ${AVOID_ORDER.map((k) => { const a = avoid[k]; return `          <tr><th scope="
 
 <section class="section--tight espresso">
   <div class="wrap split">
-    <div class="rv"><p class="eyebrow">On the word “natural”</p><h2>Naturally derived, not “all natural”.</h2></div>
+    <div class="rv"><p class="eyebrow">Nature first, science where it’s better</p><h2>Nature-identical and skin-identical, explained.</h2></div>
     <div class="rv">
-      <p class="lede">“Natural” and “non-toxic” have no regulated meaning on a skincare label, so we don’t build our claims on them. We say where an ingredient comes from: plant, fermentation, naturally derived, or lab-made. Some of the best-performing ingredients in skincare, like panthenol, ceramides and allantoin, are made in a lab, and we label them that way.</p>
+      <p class="lede">Most of what is in the jar comes from plants and fermentation. A few of the hardest-working ingredients are made to match nature exactly. Panthenol is pro-vitamin B5. Allantoin is the soothing molecule found in comfrey. Our ceramides are the same fats already in your skin. Making them this way keeps them pure, gentle and identical in every jar, and nothing has to be taken from an animal or stripped from a field to get them. We label them nature-identical or skin-identical so you always know which is which.</p>
     </div>
   </div>
 </section>
