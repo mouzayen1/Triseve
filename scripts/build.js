@@ -199,7 +199,7 @@ function productPage(slug) {
 <section class="section" id="dossier">
   <div class="wrap">
     <p class="eyebrow">The dossier · formulated in the open</p>
-    <h2 style="max-width:22ch">${c.order.length} ingredients. Nothing hidden.</h2>
+    <h2 style="max-width:22ch">The full formula. Nothing hidden.</h2>
     <p class="lede" style="margin-bottom:36px">The whole formula, in label order. Tap any ingredient to see what it is and why it’s there.</p>
     <div class="icgrid icgrid--list rv">
 ${dossierRows(c)}
@@ -237,7 +237,7 @@ ${dossierRows(c)}
       <a class="btn btn--ghost" href="/ingredients" style="margin-top:12px">How we compare</a>
     </div>
     <div class="rv"><div class="stat3" style="margin-top:0">
-      <div><span class="n">${c.order.length}</span><span class="l">Lines in the formula</span></div>
+      <div><span class="n">100%</span><span class="l">Of the formula explained</span></div>
       <div><span class="n">0</span><span class="l">Silicones</span></div>
       <div><span class="n">0</span><span class="l">Hidden behind “fragrance”</span></div>
     </div></div>
@@ -319,9 +319,9 @@ function ingredientsPage() {
   <div class="wrap">
     <p class="eyebrow">Ingredients</p>
     <h1>Everything in the jar.<br>Nothing to hide.</h1>
-    <p class="lede">${ids.length} ingredients across two creams. Tap any one to see what it is and why it’s there.</p>
+    <p class="lede">Every ingredient, named and explained. Tap any one to see what it is and why it’s there.</p>
     <ul class="ifacts">
-      <li>No silicones</li><li>No mineral oil</li><li>No fragrance</li><li>No PEGs</li><li>${ids.length} ingredients, all explained</li>
+      <li>No silicones</li><li>No mineral oil</li><li>No fragrance</li><li>No PEGs</li><li>Every ingredient explained</li>
     </ul>
   </div>
 </section>
