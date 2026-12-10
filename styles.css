@@ -491,3 +491,16 @@ ol.plain{list-style:decimal}
 .gl__from{font-size:.92rem!important;line-height:1.5;color:var(--ink-soft)!important;margin:0 0 .5em}
 .gl__plain{font-size:1rem}
 .ing__tx .from{font-size:.92rem;line-height:1.5}
+
+/* v4: deeper "what's not in the jar" cards + 4-column comparison */
+.leave--deep{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));column-gap:56px}
+.leave--deep .leave__item{padding:34px 0}
+.leave--deep .leave__item h4{font-size:1.35rem;margin-bottom:4px}
+.leave--deep .leave__item p{font-size:.95rem;line-height:1.6;max-width:none;margin:0 0 12px}
+.leave--deep .leave__item p b{display:block;font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--laurier-light);font-weight:600;margin-bottom:3px}
+.leave--deep .leave__eg{font-size:.82rem!important;font-style:italic;opacity:.8;margin-bottom:16px!important}
+.cmp--4{min-width:820px}
+.cmp--4 tbody th{width:15%}
+.cmp--4 td{width:auto}
+.cmp--4 td small{color:var(--ink-faint);font-size:.8rem}
+.cmp--4 td a,.gl__from a,.ing__tx .from a{color:inherit;text-decoration:underline;text-underline-offset:3px}

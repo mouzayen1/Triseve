@@ -10,6 +10,16 @@ const path = require("path");
 const cp = require("child_process");
 const { ingredients, creams } = require("../data/ingredients.js");
 const { products, BASE } = require("../data/products.js");
+const avoid = require("../data/avoid.js");
+const AVOID_ORDER = ["silicones", "mineraloil", "peg", "parabens", "fragrance", "bht", "glycols", "edta", "dyes"];
+/* "Instead of" line for one ingredient. cls = css class of the row; slug = cream page it renders on (or null). */
+function insteadOf(i, cls, slug) {
+  const a = i.avoid && avoid[i.avoid];
+  if (!a) return "";
+  // Calme carries phenoxyethanol via its ceramide complex, so the paraben/phenoxyethanol comparison is N° 333 only.
+  if (a.scope === "333" && slug === "la-creme-calme") return "";
+  return `<p class="${cls}"><b>Instead of</b> <a href="/ingredients#avoid-${i.avoid}">${esc(a.name)}</a>. ${esc(a.short)}</p>`;
+}
 
 const ROOT = path.resolve(__dirname, "..");
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -79,7 +89,7 @@ function dossierRows(c) {
       const hero = c.heroes.includes(id);
       return `      <div class="ing" id="${esc(c.slug)}-${id}">
         <div class="ing__id"><span class="inci">${esc(i.inci)}</span><span class="common">${esc(i.common)}</span></div>
-        <div class="ing__tx"><p class="does">${esc(i.plain)}.</p><p class="from"><b>What it is</b> ${esc(i.what)}</p><p class="from"><b>Why we use it</b> ${esc(i.does)}</p><p class="from"><b>Comes from</b> ${esc(i.from)}</p>${i.replaces ? `<p class="from"><b>Instead of</b> ${esc(i.replaces)}</p>` : ""}${i.note ? `<p class="from"><b>Note</b> ${esc(i.note)}</p>` : ""}</div>
+        <div class="ing__tx"><p class="does">${esc(i.plain)}.</p><p class="from"><b>What it is</b> ${esc(i.what)}</p><p class="from"><b>Why we use it</b> ${esc(i.does)}</p><p class="from"><b>Comes from</b> ${esc(i.from)}</p>${insteadOf(i, "from", c.slug)}${i.note ? `<p class="from"><b>Note</b> ${esc(i.note)}</p>` : ""}</div>
         <span class="tag ${hero ? "tag--hero" : ""} ing__tag">${hero ? "∴ " : ""}${esc(i.role)}</span>
       </div>`;
     })
@@ -259,25 +269,6 @@ ${pr.faq.map(([q, a]) => "      " + accordion(esc(q), `<p>${esc(a)}</p>`)).join(
 }
 
 /* ---------- /ingredients ---------- */
-const LEAVE_OUT = [
-  ["Silicones", "Dimethicone, cyclomethicone and relatives imitate silkiness by coating skin. Our glide comes from hemisqualane (a light oil from sugarcane), isoamyl laurate and coco-caprylate (light oils made from plant fatty acids). They absorb instead of coating.", "both"],
-  ["PEG emulsifiers", "Ethoxylated emulsifiers are a common shortcut. Ours is a PEG-free pair of plant fatty alcohols and a glucose-derived surfactant.", "both"],
-  ["Synthetic fragrance", "“Fragrance” is the one legal word that can stand in for many undisclosed ingredients. We never use it, so everything in the jar is named.", "both"],
-  ["Mineral oil & petrolatum", "Petroleum by-products that seal by sitting on top of skin. Squalane, shea and plant oils do the sealing here.", "both"],
-  ["Parabens & phenoxyethanol", "The preservatives clean-label readers scan for first. N° 333 is preserved with a fermentation-based system instead.", "333"],
-  ["Synthetic dyes", "The cream is the color the formula makes it. Nothing is tinted to look richer than it is.", "both"],
-];
-
-const COMPARE = [
-  ["Silky glide", "Dimethicone, cyclomethicone (silicones)", "Hemisqualane (a light oil from sugarcane), isoamyl laurate and coco-caprylate (light oils made from plant fatty acids)"],
-  ["Emulsifier", "PEG-based emulsifiers, such as Ceteareth-20 or PEG-100 stearate", "Montanov 202: plant fatty alcohols and a glucose-derived surfactant"],
-  ["Preservation", "Parabens or phenoxyethanol", "Lactobacillus ferments, aspen bark extract and gluconolactone"],
-  ["Sealing oils", "Mineral oil and petrolatum", "Squalane, shea butter, castor oil, sunflower and jojoba oils"],
-  ["Antioxidant", "BHT or BHA", "Vitamin E (tocopherol)"],
-  ["Fragrance", "“Fragrance” or “parfum”, which can hide many undisclosed ingredients", "None. Fragrance-free, not masked"],
-  ["Disclosure", "A list of names", "Every ingredient’s job and source explained, including what is lab-made"],
-];
-
 function ingredientsPage() {
   const used = {};
   slugs.forEach((s) => creams[s].order.forEach((id) => (used[id] = used[id] || []).push(s)));
@@ -286,7 +277,12 @@ function ingredientsPage() {
   const faq = [
     ["What makes Trisève different from other lotions?", "Trisève creams are formulated without silicones, PEG emulsifiers, mineral oil, petrolatum and synthetic fragrance. Every ingredient is published with its job and source, and we say plainly which ingredients are lab-made."],
     ["Are Trisève creams natural?", "We say “naturally derived” and “plant-based” where that is accurate, and we label what is lab-made (panthenol, allantoin, ceramides and the soft-focus powder). We do not use “all natural” or “non-toxic”, because those words have no regulated meaning."],
-    ["Do Trisève creams contain silicones?", "No. The silky feel comes from hemisqualane (a light oil from sugarcane), isoamyl laurate and coco-caprylate (light oils made from plant fatty acids). The small amount of soft-focus powder, MicroSilica, is a lab-made silica bead and is not a silicone."],
+    ["Do Trisève creams contain silicones?", "No. The silky feel comes from hemisqualane (a light oil from sugarcane), isoamyl laurate and coco-caprylate (light oils made from plant fatty acids). The small amount of soft-focus powder, MicroSilica, contains silica, which is a mineral and not a silicone."],
+    ["Is dimethicone bad for your skin?", avoid.silicones.concern],
+    ["Is mineral oil bad for your skin?", avoid.mineraloil.concern],
+    ["Why avoid PEGs in skincare?", avoid.peg.concern],
+    ["Why avoid synthetic fragrance in skincare?", avoid.fragrance.concern],
+    ["Are parabens bad?", avoid.parabens.concern],
     ["Are the creams fragrance-free?", "Yes. There is no perfume and no masking fragrance. You may notice the faint scent of plant oils, which fades on skin."],
     ["How are the creams preserved?", "With a fermentation-based system of Lactobacillus ferments, aspen bark extract and gluconolactone, rather than parabens or phenoxyethanol. One disclosure: Crème Calme’s ceramide complex is supplied pre-preserved, so it brings a small amount of phenoxyethanol and ethylhexylglycerin into that cream. Both are listed on its page. N° 333 contains neither."],
   ];
@@ -317,27 +313,35 @@ function ingredientsPage() {
   <div class="wrap">
     <p class="eyebrow">Formulated without</p>
     <h2 style="max-width:20ch">What’s not in the jar, and why.</h2>
-    <div class="leave rv" style="margin-top:44px">
-${LEAVE_OUT.map(([t, d, ap]) => `      <div class="leave__item"><h4>${esc(t)}${ap === "333" ? ' <small class="scope">N° 333</small>' : ""}</h4><p>${esc(d)}</p></div>`).join("\n")}
+    <p class="lede" style="margin-top:16px;max-width:62ch">These ingredients are legal and common. Here is what each one is, why lotions use it, and the honest reason we leave it out. Where regulators have set limits or restrictions, we say so. We don’t use scare words.</p>
+    <div class="leave leave--deep rv" style="margin-top:44px">
+${AVOID_ORDER.map((k) => { const a = avoid[k]; return `      <article class="leave__item" id="avoid-${k}">
+        <h4>${esc(a.name)}${a.scope === "333" ? ' <small class="scope">N° 333</small>' : ""}</h4>
+        <p class="leave__eg">On a label: ${esc(a.examples)}</p>
+        <p><b>What it is</b> ${esc(a.what)}</p>
+        <p><b>Why lotions use it</b> ${esc(a.why)}</p>
+        <p><b>Why we leave it out</b> ${esc(a.concern)}</p>
+        <p><b>What we use instead</b> ${esc(a.ours)}.</p>
+      </article>`; }).join("\n")}
     </div>
+    <p class="finetext" style="margin-top:26px;max-width:70ch;color:var(--bone-ink-soft)">One disclosure: Crème Calme’s ceramide complex comes already preserved, so it brings a small amount of phenoxyethanol and ethylhexylglycerin into that cream. Both are listed on its page. N° 333 contains neither.</p>
   </div>
 </section>
 
 <section class="section" id="compare">
-  <div class="wrap" style="max-width:1040px">
+  <div class="wrap" style="max-width:1140px">
     <p class="eyebrow">How we compare</p>
     <h2 style="max-width:22ch">Trisève vs. a typical conventional lotion.</h2>
-    <p class="lede" style="margin:16px 0 36px">Many conventional lotions use the shortcuts in the middle column. Not all do, so check any label. This is how we make the same jobs work instead.</p>
+    <p class="lede" style="margin:16px 0 36px">Every cream has the same jobs to do. This is what a typical lotion uses for each job, what the catch is, and what we use. Not every lotion uses these, so check any label.</p>
     <div class="cmp-wrap">
-      <table class="cmp">
-        <caption class="skip">Comparison of a typical conventional lotion and Trisève creams by ingredient role</caption>
-        <thead><tr><th scope="col">Job in a cream</th><th scope="col">Typical conventional lotion</th><th scope="col">Trisève</th></tr></thead>
+      <table class="cmp cmp--4">
+        <caption class="skip">Comparison of a typical conventional lotion and Trisève creams, job by job</caption>
+        <thead><tr><th scope="col">The job</th><th scope="col">A typical lotion uses</th><th scope="col">The catch</th><th scope="col">Trisève uses</th></tr></thead>
         <tbody>
-${COMPARE.map(([a, b, c]) => `          <tr><th scope="row">${esc(a)}</th><td>${esc(b)}</td><td>${esc(c)}</td></tr>`).join("\n")}
+${AVOID_ORDER.map((k) => { const a = avoid[k]; return `          <tr><th scope="row">${esc(a.job)}</th><td><a href="#avoid-${k}">${esc(a.name)}</a><br><small>${esc(a.examples)}</small></td><td>${esc(a.short)}</td><td>${esc(a.ours)}${a.scope === "333" ? " (N° 333)" : ""}</td></tr>`; }).join("\n")}
         </tbody>
       </table>
     </div>
-    <p class="finetext" style="margin-top:18px;max-width:70ch">Disclosure: Crème Calme’s ceramide complex is supplied pre-preserved, so it brings a small amount of phenoxyethanol and ethylhexylglycerin into that cream. They are listed on its page, and they are not part of our own preservation system. N° 333 contains neither.</p>
   </div>
 </section>
 
@@ -368,7 +372,7 @@ ${ids
         <p class="gl__from"><b>What it is</b> ${esc(i.what)}</p>
         <p class="gl__from"><b>Comes from</b> ${esc(i.from)}</p>
         <p class="gl__from"><b>Why we use it</b> ${esc(i.does)}</p>
-        ${i.replaces ? `<p class="gl__from"><b>Instead of</b> ${esc(i.replaces)}</p>` : ""}
+        ${insteadOf(i, "gl__from", null)}
         ${i.note ? `<p class="gl__from"><b>Note</b> ${esc(i.note)}</p>` : ""}
         <p class="gl__in"><b>In</b> ${inCreams}</p>
       </article>`;
