@@ -79,7 +79,7 @@ function dossierRows(c) {
       const hero = c.heroes.includes(id);
       return `      <div class="ing" id="${esc(c.slug)}-${id}">
         <div class="ing__id"><span class="inci">${esc(i.inci)}</span><span class="common">${esc(i.common)}</span></div>
-        <div class="ing__tx"><p class="does">${esc(i.does)}</p><p class="from"><b>${esc(i.origin)}</b> ${esc(i.from)}</p>${i.note ? `<p class="from"><b>Note</b> ${esc(i.note)}</p>` : ""}</div>
+        <div class="ing__tx"><p class="does">${esc(i.plain)}.</p><p class="from"><b>What it is</b> ${esc(i.what)}</p><p class="from"><b>Why we use it</b> ${esc(i.does)}</p><p class="from"><b>Comes from</b> ${esc(i.from)}</p>${i.replaces ? `<p class="from"><b>Instead of</b> ${esc(i.replaces)}</p>` : ""}${i.note ? `<p class="from"><b>Note</b> ${esc(i.note)}</p>` : ""}</div>
         <span class="tag ${hero ? "tag--hero" : ""} ing__tag">${hero ? "∴ " : ""}${esc(i.role)}</span>
       </div>`;
     })
@@ -260,7 +260,7 @@ ${pr.faq.map(([q, a]) => "      " + accordion(esc(q), `<p>${esc(a)}</p>`)).join(
 
 /* ---------- /ingredients ---------- */
 const LEAVE_OUT = [
-  ["Silicones", "Dimethicone, cyclomethicone and relatives imitate silkiness by coating skin. Our glide comes from a sugarcane-derived alkane and plant-derived esters instead.", "both"],
+  ["Silicones", "Dimethicone, cyclomethicone and relatives imitate silkiness by coating skin. Our glide comes from hemisqualane (a light oil from sugarcane), isoamyl laurate and coco-caprylate (light oils made from plant fatty acids). They absorb instead of coating.", "both"],
   ["PEG emulsifiers", "Ethoxylated emulsifiers are a common shortcut. Ours is a PEG-free pair of plant fatty alcohols and a glucose-derived surfactant.", "both"],
   ["Synthetic fragrance", "“Fragrance” is the one legal word that can stand in for many undisclosed ingredients. We never use it, so everything in the jar is named.", "both"],
   ["Mineral oil & petrolatum", "Petroleum by-products that seal by sitting on top of skin. Squalane, shea and plant oils do the sealing here.", "both"],
@@ -269,7 +269,7 @@ const LEAVE_OUT = [
 ];
 
 const COMPARE = [
-  ["Silky glide", "Dimethicone, cyclomethicone (silicones)", "Hemisqualane (sugarcane), isoamyl laurate, coco-caprylate/caprate"],
+  ["Silky glide", "Dimethicone, cyclomethicone (silicones)", "Hemisqualane (a light oil from sugarcane), isoamyl laurate and coco-caprylate (light oils made from plant fatty acids)"],
   ["Emulsifier", "PEG-based emulsifiers, such as Ceteareth-20 or PEG-100 stearate", "Montanov 202: plant fatty alcohols and a glucose-derived surfactant"],
   ["Preservation", "Parabens or phenoxyethanol", "Lactobacillus ferments, aspen bark extract and gluconolactone"],
   ["Sealing oils", "Mineral oil and petrolatum", "Squalane, shea butter, castor oil, sunflower and jojoba oils"],
@@ -282,12 +282,11 @@ function ingredientsPage() {
   const used = {};
   slugs.forEach((s) => creams[s].order.forEach((id) => (used[id] = used[id] || []).push(s)));
   const ids = Object.keys(used).sort((a, b) => ingredients[a].common.localeCompare(ingredients[b].common));
-  const labMade = ids.filter((id) => ingredients[id].origin === "Lab-made").map((id) => ingredients[id].common);
 
   const faq = [
     ["What makes Trisève different from other lotions?", "Trisève creams are formulated without silicones, PEG emulsifiers, mineral oil, petrolatum and synthetic fragrance. Every ingredient is published with its job and source, and we say plainly which ingredients are lab-made."],
     ["Are Trisève creams natural?", "We say “naturally derived” and “plant-based” where that is accurate, and we label what is lab-made (panthenol, allantoin, ceramides and the soft-focus powder). We do not use “all natural” or “non-toxic”, because those words have no regulated meaning."],
-    ["Do Trisève creams contain silicones?", "No. The silky feel comes from plant-derived esters and a sugarcane-derived alkane. The small amount of soft-focus powder is a silica-based bead and is not a silicone."],
+    ["Do Trisève creams contain silicones?", "No. The silky feel comes from hemisqualane (a light oil from sugarcane), isoamyl laurate and coco-caprylate (light oils made from plant fatty acids). The small amount of soft-focus powder, MicroSilica, is a lab-made silica bead and is not a silicone."],
     ["Are the creams fragrance-free?", "Yes. There is no perfume and no masking fragrance. You may notice the faint scent of plant oils, which fades on skin."],
     ["How are the creams preserved?", "With a fermentation-based system of Lactobacillus ferments, aspen bark extract and gluconolactone, rather than parabens or phenoxyethanol. One disclosure: Crème Calme’s ceramide complex is supplied pre-preserved, so it brings a small amount of phenoxyethanol and ethylhexylglycerin into that cream. Both are listed on its page. N° 333 contains neither."],
   ];
@@ -311,16 +310,6 @@ function ingredientsPage() {
     <p class="eyebrow">Ingredients &amp; standards</p>
     <h1 style="max-width:16ch">Skincare you can read.</h1>
     <p class="lede" style="margin-top:20px">Trisève creams are formulated without silicones, PEG emulsifiers, mineral oil, petrolatum or synthetic fragrance. Every ingredient is listed on its product page and explained here: what it is, where it comes from, what it does for skin, and what a conventional lotion would use in its place.</p>
-  </div>
-</section>
-
-<section class="section--tight">
-  <div class="wrap">
-    <div class="method rv">
-      <div class="method__step"><span class="k">Rule · I</span><h3>Every job, spelled out</h3><p>Not a wall of Latin. Each ingredient’s function is written for humans and published beside its INCI name.</p></div>
-      <div class="method__step"><span class="k">Rule · II</span><h3>Every source, named</h3><p>Sugarcane, coconut, oat, aspen bark, fermented glucose: you’ll know where each ingredient comes from.</p></div>
-      <div class="method__step"><span class="k">Rule · III</span><h3>Honest about what’s lab-made</h3><p>${esc(labMade.join(", "))}: we label them as lab-made. Precision about claims is the point of the brand.</p></div>
-    </div>
   </div>
 </section>
 
@@ -365,7 +354,7 @@ ${COMPARE.map(([a, b, c]) => `          <tr><th scope="row">${esc(a)}</th><td>${
   <div class="wrap">
     <p class="eyebrow">Glossary · every ingredient, in plain English</p>
     <h2>Know your ingredients as well as we do.</h2>
-    <p class="lede" style="margin-bottom:44px">${ids.length} ingredients across both creams. Each shows where it comes from, what it does for skin, and what it replaces in a conventional formula.</p>
+    <p class="lede" style="margin-bottom:44px">${ids.length} ingredients across both creams. Each one says what it is, where it comes from, why we use it, and what it replaces.</p>
     <div class="gl">
 ${ids
   .map((id) => {
@@ -375,8 +364,10 @@ ${ids
         <p class="gl__meta"><span class="badge">${esc(i.origin)}</span> <span>${esc(i.role)}</span></p>
         <h3>${esc(i.common)}</h3>
         <p class="gl__inci">${esc(i.inci)}</p>
-        <p>${esc(i.does)}</p>
+        <p class="gl__plain">${esc(i.plain)}</p>
+        <p class="gl__from"><b>What it is</b> ${esc(i.what)}</p>
         <p class="gl__from"><b>Comes from</b> ${esc(i.from)}</p>
+        <p class="gl__from"><b>Why we use it</b> ${esc(i.does)}</p>
         ${i.replaces ? `<p class="gl__from"><b>Instead of</b> ${esc(i.replaces)}</p>` : ""}
         ${i.note ? `<p class="gl__from"><b>Note</b> ${esc(i.note)}</p>` : ""}
         <p class="gl__in"><b>In</b> ${inCreams}</p>

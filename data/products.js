@@ -22,7 +22,7 @@ const products = {
     chips: ["Silicone-free", "Fragrance-free", "PEG-free", "Mineral-oil-free", "Small batch · USA"],
     benefits: [
       "Lasting moisture: glycerin, sodium PCA and hyaluronic acid draw water in, while squalane, shea and castor oil help seal it.",
-      "Silky glide and a soft-matte finish from plant-derived esters, with no silicones.",
+      "Silky glide and a soft-matte finish from hemisqualane (a light oil from sugarcane), isoamyl laurate and coco-caprylate (light oils made from plant fatty acids), instead of silicones.",
       "Absorbs fast, so it is safe for phones, keys and handshakes right after you apply it.",
       "Fragrance-free: no perfume, and no masking fragrance hiding under “unscented”.",
     ],
@@ -34,7 +34,7 @@ const products = {
     faq: [
       ["What does it actually feel like?", "Silky and cushioned going on, absorbed in about a minute. The finish is soft-matte: conditioned skin, not coated skin."],
       ["Is it really fragrance-free, or just “unscented”?", "Truly fragrance-free. There is no perfume and no masking fragrance. You may notice the faint, natural scent of the plant oils themselves, which fades on skin."],
-      ["Is it silicone-free?", "Yes. The silky glide comes from plant-derived esters and a sugarcane-derived alkane, not dimethicone or other silicones. The tiny amount of soft-focus powder is a silica-based bead, and it is not a silicone."],
+      ["Is it silicone-free?", "Yes. The silky glide comes from hemisqualane (a light oil from sugarcane), isoamyl laurate and coco-caprylate (light oils made from plant fatty acids), not dimethicone or other silicones. The tiny amount of soft-focus powder, MicroSilica, is a lab-made silica bead, and it is not a silicone."],
       ["Can I use it on my face?", "It is formulated as a hand and body cream. For your face, La Crème Calme is built for it."],
       ["Is it suitable during pregnancy?", "Every ingredient is listed on this page so you and your provider can review the full list together. As with any skincare during pregnancy, check with your provider. We will never make that call for you."],
       ["How long does a jar last?", "With daily hand use plus a few body applications a week, a jar typically lasts several weeks."],
