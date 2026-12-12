@@ -763,3 +763,31 @@ ol.plain{list-style:decimal}
 .lc-shop__card span{display:block;font-family:var(--display);font-size:1.05rem;line-height:1.3}
 .lc-shop__card small{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--bone-ink-soft)}
 @media (max-width:960px){.lc-shop__in{grid-template-columns:1fr}}
+
+/* ---------- lotion checker: photo reader (lc-scan.js) ---------- */
+.lc-scan-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.lc-scan-btn svg{flex:none;margin:-2px 0}
+.lc-scan-btn--nudge{animation:lcnudge 1.1s ease-in-out 2}
+@keyframes lcnudge{0%,100%{box-shadow:0 0 0 0 rgba(138,106,68,0)}50%{box-shadow:0 0 0 7px rgba(138,106,68,.28)}}
+.lc-scan-alt{margin:12px 0 0;font-size:.84rem;line-height:1.5}
+.lc-scan-alt button{font:inherit;color:var(--ink-soft);background:none;border:0;padding:0;border-bottom:1px solid var(--hairline-strong);cursor:pointer}
+.lc-scan-alt button:hover{color:var(--ink);border-color:var(--ink)}
+.lc-form .lc-form__try{margin-top:16px}
+.lc-scan{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:start;margin-top:16px;padding:14px 16px;background:var(--ivory);border:1px solid var(--hairline)}
+.lc-scan__shot{position:relative;width:72px;aspect-ratio:3/4;overflow:hidden;background:var(--sand)}
+.lc-scan__shot img{display:block;width:100%;height:100%;object-fit:cover}
+.lc-scan__line{position:absolute;left:0;right:0;top:6%;height:2px;background:var(--laurier);box-shadow:0 0 8px 2px rgba(138,106,68,.5);animation:lcscan 1.6s ease-in-out infinite alternate}
+.lc-scan:not([data-state="work"]) .lc-scan__line{display:none}
+@keyframes lcscan{to{top:92%}}
+.lc-scan__msg{margin:0;font-size:.9rem;line-height:1.5;color:var(--ink)}
+.lc-scan[data-state="fail"] .lc-scan__msg,.lc-scan[data-state="error"] .lc-scan__msg{color:var(--flag-ink)}
+.lc-scan__bar{height:3px;margin-top:12px;background:var(--hairline);overflow:hidden}
+.lc-scan__bar span{display:block;height:100%;width:4%;background:var(--laurier);transition:width .4s ease}
+.lc-scan:not([data-state="work"]) .lc-scan__bar{display:none}
+.lc-scan__tips{margin:8px 0 0;font-size:.82rem;line-height:1.5;color:var(--ink-soft)}
+.lc-scan__act{display:flex;flex-wrap:wrap;margin:6px 0 0 -10px}
+.lc-photo-note{margin:0 0 24px;padding:12px 16px;background:var(--ivory);border-left:2px solid var(--laurier);font-size:.88rem;line-height:1.55;color:var(--ink-soft)}
+.lc-photo-note button{font:inherit;color:var(--ink);background:none;border:0;padding:0;border-bottom:1px solid var(--ink);cursor:pointer}
+.lc-mini .lc-scan-btn{padding-inline:26px}
+@media (max-width:520px){.lc-scan-alt{text-align:center}.lc-mini .btn{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){.lc-scan__line{animation:none;top:50%}.lc-scan-btn--nudge{animation:none}}

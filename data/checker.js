@@ -52,5 +52,6 @@ module.exports = {
     ["How do I spot PEGs on a label?", "Look for “PEG-” followed by a number, “polysorbate”, or names with “-eth-” and a number, such as ceteareth-20 or laureth-4. These are made with ethylene oxide."],
     ["What does “fragrance” or “parfum” mean on a label?", "It is one word that can stand for a whole blend of scent chemicals, because U.S. labels may list the blend simply as “fragrance”. Names like linalool, limonene and citronellol are individual scent chemicals that EU rules require brands to list."],
     ["Does a flagged ingredient mean a product is unsafe?", "No. Everything the checker flags is legal in cosmetics at permitted levels. It shows the ingredients we choose to leave out of our creams, and why. If you have a skin condition or allergy, ask a dermatologist."],
+    ["Can I scan a label with my phone?", "Yes. Tap “Scan the label” and take a photo of the ingredient list. Your phone reads the text itself, so the photo is never uploaded. Small, shiny or curved print can be misread, so compare the list with the label before you rely on the result."],
   ],
 };

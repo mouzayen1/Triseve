@@ -1,0 +1,22 @@
+Photo reader for the Trisève lotion checker
+===========================================
+
+The files in this folder are unmodified copies of the npm packages below. They are served from this
+site so that a photo of an ingredient list is read on the visitor's own device and never uploaded.
+
+tesseract.js 7.0.0  (tesseract.min.js, worker.min.js)
+  https://github.com/naptha/tesseract.js
+  Apache License 2.0, see LICENSE.txt.
+  The minified files also include regenerator-runtime (MIT), buffer (MIT), ieee754 (BSD-3-Clause)
+  and zlib.js (MIT); their notices are in tesseract.min.js.LICENSE.txt and worker.min.js.LICENSE.txt.
+
+tesseract.js-core 7.0.0  (tesseract-core-lstm.wasm.js, tesseract-core-simd-lstm.wasm.js,
+                          tesseract-core-relaxedsimd-lstm.wasm.js)
+  https://github.com/naptha/tesseract.js-core
+  Apache License 2.0, see LICENSE.txt.
+  A WebAssembly build of Tesseract OCR (https://github.com/tesseract-ocr/tesseract, Apache License 2.0).
+
+@tesseract.js-data/eng 1.0.0  (eng.traineddata.gz)
+  https://github.com/naptha/tessdata
+  The package is published under the MIT License. It contains the English language model for
+  Tesseract; the Tesseract project publishes its language models under the Apache License 2.0.

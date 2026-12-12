@@ -111,5 +111,43 @@ assert.deepStrictEqual(typicalFams, ["silicones", "peg", "mineraloil", "fragranc
 assert.strictEqual(rt.flagged, 12); n++;
 assert.strictEqual(rt.total, 20); n++;
 
+/* --- the photo reader's clean-up (lc-scan.js): text as a camera reads it -> the names on the label --- */
+const SC = require(path.join(__dirname, "..", "lc-scan.js"));
+const dict = SC.makeDict([...require("../data/inci-common.js"),
+  ...Object.keys(creams).flatMap((s) => creams[s].order.flatMap((id) => ingredients[id].decl)), ...checker.typical.split(", ")]);
+const read = (t) => SC.clean(t, dict).items.map((x) => x.text);
+const flags = (t) => LC.analyze(SC.clean(t, dict).text).families.map((f) => f.key);
+function same(got, want, msg) { assert.deepStrictEqual(got, want, msg); n++; }
+
+// misread letters and numbers; the directions after the list are left out
+same(read("INGREDIENTS: Aqua (Water), G1ycerin, Cetearyl Alcohoi, Dimethic0ne, PEG-1OO Stearate, Phenoxyethan0l,\nPropyiene Glycol, Linaiool, Cl 77891.\nDIRECTIONS: Apply to clean skin."),
+  ["Aqua (Water)", "Glycerin", "Cetearyl Alcohol", "Dimethicone", "PEG-100 Stearate", "Phenoxyethanol", "Propylene Glycol", "Linalool", "CI 77891"]);
+same(read("lNGREDlENTS: Cetearyi Aicohol, Butyrospermurn Parkii Butter, Dirnethicone, Cyclopentasi1oxane, Disodiurn EDTA"),
+  ["Cetearyl Alcohol", "Butyrospermum Parkii Butter", "Dimethicone", "Cyclopentasiloxane", "Disodium EDTA"]);
+// names broken over two lines, and a comma the camera missed
+same(read("Ingredients: Water, Phenoxy-\nethanol, PEG-\n100 Stearate, Caprylic/\nCapric Triglyceride, Glycerin Dimethicone"),
+  ["Water", "Phenoxyethanol", "PEG-100 Stearate", "Caprylic/Capric Triglyceride", "Glycerin", "Dimethicone"]);
+// a correction never changes a number, never invents a flag, and leaves unclear words alone
+same(read("Ingredients: PEG-40 Stearate, Polysorbate 6O, Ceteareth-2O"), ["PEG-40 Stearate", "Polysorbate 60", "Ceteareth-20"]);
+same(flags("Ingredients: Water, Farnesene, Pentylene Glycol, Polydecene, Hemisqualane, Butyloctyl Salicylate"), []);
+same(read("Ingredients: Ceramide XP, Ceramlde AP"), ["Ceramide XP", "Ceramide AP"]);
+// Drug Facts panel: the active ingredient and the inactive list, none of the panel text
+same(read("Active ingredient Purpose\nDimethicone 1.3% Skin protectant\nUses helps prevent chapped skin\nWarnings For external use only\nInactive ingredients water, glycerin, petrolatum, sodium chloride\nQuestions? Call us"),
+  ["Dimethicone 1.3%", "Water", "Glycerin", "Petrolatum", "Sodium Chloride"]);
+// no heading in the photo: the list is found among the product name and claims
+same(read("Hydrating Body Lotion\nFor soft, smooth skin all day long\nWater, Glycerin, Cetearyl Alcohol, Fragrance, Methylparaben\nMade in USA"),
+  ["Water", "Glycerin", "Cetearyl Alcohol", "Fragrance", "Methylparaben"]);
+// a lost ")" does not swallow the rest; footnote stars and "Key ingredients" blurbs are dropped
+same(read("Ingredients: Aqua (Water, Glycerin, Butyrospermum Parkii (Shea) Butter, Phenoxyethanol"),
+  ["Aqua (Water)", "Glycerin", "Butyrospermum Parkii (Shea) Butter", "Phenoxyethanol"]);
+same(read("Key Ingredients: Shea Butter nourishes dry skin\nIngredients: Aloe Barbadensis Leaf Juice*, Glycerin, Tocopherol\n*Certified Organic Ingredient"),
+  ["Aloe Barbadensis Leaf Juice", "Glycerin", "Tocopherol"]);
+// labels printed in capitals stay in capitals
+same(read("INGREDIENTS: AQUA, GLYCERIN, DIMETHICONE, PARFUM"), ["AQUA", "GLYCERIN", "DIMETHICONE", "PARFUM"]);
+// our own creams, read back from a clean photo, flag exactly what a paste does
+same(flags("Ingredients: " + decl("creme-essentielle-333")), []);
+same(flags("Ingredients: " + decl("la-creme-calme")), ["parabens"]);
+same(SC.clean("Ingredients: " + decl("creme-essentielle-333"), dict).total, r333.total, "N° 333 photo token count");
+
 console.log(`lotion checker: ${n} checks passed`);
 module.exports = { typical: { flagged: rt.flagged, families: typicalFams.length, total: rt.total } };

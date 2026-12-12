@@ -12,8 +12,10 @@ const { ingredients, creams } = require("../data/ingredients.js");
 const { products, BASE } = require("../data/products.js");
 const avoid = require("../data/avoid.js");
 const checker = require("../data/checker.js");
+const inciCommon = require("../data/inci-common.js");
 const LC = require("../lc.js");
 require("./test-checker.js"); // stops the build if a lotion-checker rule breaks
+const CAMERA = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M8.6 5.5 7.1 7.5H4.6A1.6 1.6 0 0 0 3 9.1v8.8a1.6 1.6 0 0 0 1.6 1.6h14.8a1.6 1.6 0 0 0 1.6-1.6V9.1a1.6 1.6 0 0 0-1.6-1.6h-2.5l-1.5-2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><circle cx="12" cy="13.3" r="3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>`;
 const AVOID_ORDER = ["silicones", "mineraloil", "peg", "parabens", "fragrance", "bht", "glycols", "edta", "dyes"];
 
 const ROOT = path.resolve(__dirname, "..");
@@ -443,7 +445,7 @@ function lotionCheckerPage() {
     "@graph": [
       { "@type": "WebApplication", name: "Lotion checker", url: BASE + "/lotion-checker", applicationCategory: "UtilitiesApplication", operatingSystem: "Any",
         browserRequirements: "Requires JavaScript", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-        description: "Paste any lotion's ingredient list to see the silicones, PEGs, mineral oil, fragrance and other ingredients Trisève leaves out, each explained in plain words." },
+        description: "Paste or photograph any lotion's ingredient list to see the silicones, PEGs, mineral oil, fragrance and other ingredients Trisève leaves out, each explained in plain words. Photos are read on the device." },
       { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: BASE + "/" }, { "@type": "ListItem", position: 2, name: "Lotion checker", item: BASE + "/lotion-checker" }] },
       { "@type": "FAQPage", mainEntity: checker.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
     ],
@@ -452,7 +454,7 @@ function lotionCheckerPage() {
 
   let h = head({
     title: "Lotion Checker: Silicones, PEGs or Fragrance in Your Lotion? | Trisève",
-    desc: "Paste the ingredient list from any lotion or cream. See the silicones, PEGs, mineral oil, fragrance and other ingredients we leave out, each explained in plain words. Free, and nothing you paste leaves your browser.",
+    desc: "Paste or photograph the ingredient list from any lotion or cream. See the silicones, PEGs, mineral oil, fragrance and other ingredients we leave out, each explained in plain words. Free, and nothing you paste or photograph leaves your device.",
     p: "/lotion-checker", image: BASE + "/img/new/og-checker.jpg", ld,
   });
   h += `
@@ -461,16 +463,29 @@ function lotionCheckerPage() {
     <div class="lc-hero__text">
       <p class="eyebrow">Lotion checker · free</p>
       <h1>What’s really in your lotion?</h1>
-      <p class="lede">Paste the ingredient list from any lotion or cream. We’ll point out the silicones, PEGs, mineral oil, fragrance and other shortcuts we leave out of ours, and explain each one in plain words.</p>
+      <p class="lede">Paste the ingredient list from any lotion or cream, or snap a photo of the label. We’ll point out the silicones, PEGs, mineral oil, fragrance and other shortcuts we leave out of ours, and explain each one in plain words.</p>
     </div>
     <form class="lc-form" id="lc-form" novalidate>
       <label class="lc-form__label" for="lc-input">Ingredient list</label>
       <textarea id="lc-input" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Paste it here, e.g. Water, Glycerin, Dimethicone, Fragrance…"></textarea>
       <div class="lc-form__row">
         <button class="btn" type="submit">Check my lotion</button>
-        <p class="lc-form__try">Or try <button type="button" data-lc-example="typical">a typical drugstore lotion</button>, <button type="button" data-lc-example="n333">N° 333</button> or <button type="button" data-lc-example="calme">Crème Calme</button></p>
+        <button class="btn btn--ghost lc-scan-btn" type="button" id="lc-scan-btn" hidden>${CAMERA}<span data-t data-touch="Scan the label" data-desk="Upload a photo">Scan the label</span></button>
       </div>
-      <p class="lc-form__fine">It runs in your browser. Nothing you paste is sent to us or saved.</p>
+      <p class="lc-scan-alt" id="lc-scan-alt" hidden><button type="button">Choose a photo you already took</button></p>
+      <input type="file" id="lc-file" accept="image/*" capture="environment" hidden>
+      <input type="file" id="lc-file-lib" accept="image/*" hidden>
+      <div class="lc-scan" id="lc-scan" hidden>
+        <div class="lc-scan__shot"><img id="lc-scan-img" alt="Your photo"><span class="lc-scan__line" aria-hidden="true"></span></div>
+        <div class="lc-scan__body">
+          <p class="lc-scan__msg" id="lc-scan-msg" role="status" aria-live="polite"></p>
+          <div class="lc-scan__bar" aria-hidden="true"><span id="lc-scan-bar"></span></div>
+          <p class="lc-scan__tips" id="lc-scan-tips" hidden>Fill the frame with the ingredient list, hold it flat and steady, and avoid glare. Good light helps most.</p>
+          <div class="lc-scan__act"><button type="button" class="lc-again" id="lc-scan-retry">Retake photo</button><button type="button" class="lc-again" id="lc-scan-cancel">Cancel</button></div>
+        </div>
+      </div>
+      <p class="lc-form__try">Or try <button type="button" data-lc-example="typical">a typical drugstore lotion</button>, <button type="button" data-lc-example="n333">N° 333</button> or <button type="button" data-lc-example="calme">Crème Calme</button></p>
+      <p class="lc-form__fine">It all runs on your device. Nothing you paste or photograph is sent to us.</p>
       <p class="lc-status" id="lc-status" role="status" aria-live="polite"></p>
     </form>
   </div>
@@ -514,9 +529,19 @@ ${checker.faq.map(([q, a]) => "      " + accordion(esc(q), `<p>${esc(a)}</p>`)).
 </section>
 <script type="application/json" id="lc-data">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>
 <script src="/lc.js" defer></script>
+<script src="/lc-scan.js" defer></script>
 `;
   h += tail;
   write("lotion-checker/index.html", h);
+
+  // Names the photo reader may correct a misread word to: the common list plus every name in our formulas.
+  const dict = [...new Set([...inciCommon, ...slugs.flatMap((s) => creams[s].order.flatMap((id) => ingredients[id].decl)), ...checker.typical.split(", ")])];
+  write("lc-dict.json", JSON.stringify(dict));
+  // The reader itself is served from /vendor (no third-party requests). Fail the build if a file is missing.
+  ["tesseract.min.js", "worker.min.js", "tesseract-core-lstm.wasm.js", "tesseract-core-simd-lstm.wasm.js",
+   "tesseract-core-relaxedsimd-lstm.wasm.js", "eng.traineddata.gz"].forEach((f) => {
+    if (!fs.existsSync(path.join(ROOT, "vendor/tesseract/7.0.0", f))) throw new Error("photo reader: missing vendor/tesseract/7.0.0/" + f);
+  });
 }
 
 /* ---------- checklist ---------- */
