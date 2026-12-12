@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lotion Checker: Silicones, PEGs or Fragrance in Your Lotion? | Trisève</title>
+<meta name="description" content="Paste the ingredient list from any lotion or cream. See the silicones, PEGs, mineral oil, fragrance and other ingredients we leave out, each explained in plain words. Free, and nothing you paste leaves your browser.">
+<link rel="canonical" href="https://www.triseve.com/lotion-checker">
+<meta property="og:title" content="Lotion Checker: Silicones, PEGs or Fragrance in Your Lotion? | Trisève">
+<meta property="og:description" content="Paste the ingredient list from any lotion or cream. See the silicones, PEGs, mineral oil, fragrance and other ingredients we leave out, each explained in plain words. Free, and nothing you paste leaves your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.triseve.com/lotion-checker">
+<meta property="og:image" content="https://www.triseve.com/img/new/og-checker.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBF6EF">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/marcellus.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Lotion checker","url":"https://www.triseve.com/lotion-checker","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Paste any lotion's ingredient list to see the silicones, PEGs, mineral oil, fragrance and other ingredients Trisève leaves out, each explained in plain words."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.triseve.com/"},{"@type":"ListItem","position":2,"name":"Lotion checker","item":"https://www.triseve.com/lotion-checker"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How can I tell if a lotion has silicones?","acceptedAnswer":{"@type":"Answer","text":"Look for names ending in “-methicone” or “-siloxane”, such as dimethicone, amodimethicone or cyclopentasiloxane. Silica is a mineral, not a silicone."}},{"@type":"Question","name":"How do I spot PEGs on a label?","acceptedAnswer":{"@type":"Answer","text":"Look for “PEG-” followed by a number, “polysorbate”, or names with “-eth-” and a number, such as ceteareth-20 or laureth-4. These are made with ethylene oxide."}},{"@type":"Question","name":"What does “fragrance” or “parfum” mean on a label?","acceptedAnswer":{"@type":"Answer","text":"It is one word that can stand for a whole blend of scent chemicals, because U.S. labels may list the blend simply as “fragrance”. Names like linalool, limonene and citronellol are individual scent chemicals that EU rules require brands to list."}},{"@type":"Question","name":"Does a flagged ingredient mean a product is unsafe?","acceptedAnswer":{"@type":"Answer","text":"No. Everything the checker flags is legal in cosmetics at permitted levels. It shows the ingredients we choose to leave out of our creams, and why. If you have a skin condition or allergy, ask a dermatologist."}}]}]}
+</script>
+</head>
+<body>
+<!-- shell:top -->
+<a class="skip" href="#main">Skip to content</a>
+<div class="abar">Complimentary U.S. shipping on orders $50+ · <a href="/#shop">Shop the two creams</a></div>
+<header class="top">
+  <div class="top__in">
+    <a class="top__brand" href="/" aria-label="TRISÈVE home"><span class="dots">∴</span>TRISÈVE</a>
+    <button class="navbtn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="top__nav" id="nav" aria-label="Main">
+      <a href="/products/creme-essentielle-333">N° 333</a>
+      <a href="/products/la-creme-calme">Crème Calme</a>
+      <a href="/ingredients">Ingredients</a>
+      <a href="/lotion-checker" aria-current="page">Lotion checker</a>
+      <a href="/the-bench">Our story</a>
+    </nav>
+    <a class="top__cta" href="/#shop" data-bag>Shop</a>
+  </div>
+</header>
+<!-- /shell:top -->
+<main id="main">
+
+<section class="lc-hero" id="lc">
+  <div class="wrap lc-hero__in">
+    <div class="lc-hero__text">
+      <p class="eyebrow">Lotion checker · free</p>
+      <h1>What’s really in your lotion?</h1>
+      <p class="lede">Paste the ingredient list from any lotion or cream. We’ll point out the silicones, PEGs, mineral oil, fragrance and other shortcuts we leave out of ours, and explain each one in plain words.</p>
+    </div>
+    <form class="lc-form" id="lc-form" novalidate>
+      <label class="lc-form__label" for="lc-input">Ingredient list</label>
+      <textarea id="lc-input" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Paste it here, e.g. Water, Glycerin, Dimethicone, Fragrance…"></textarea>
+      <div class="lc-form__row">
+        <button class="btn" type="submit">Check my lotion</button>
+        <p class="lc-form__try">Or try <button type="button" data-lc-example="typical">a typical drugstore lotion</button>, <button type="button" data-lc-example="n333">N° 333</button> or <button type="button" data-lc-example="calme">Crème Calme</button></p>
+      </div>
+      <p class="lc-form__fine">It runs in your browser. Nothing you paste is sent to us or saved.</p>
+      <p class="lc-status" id="lc-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<section class="lc-results" id="lc-results" hidden aria-label="Results"></section>
+
+<section class="section--tight lc-what">
+  <div class="wrap">
+    <p class="eyebrow">What it looks for</p>
+    <h2>12 ingredient families we leave out of our creams.</h2>
+    <ul class="lc-list">
+      <li><b>Silicones</b><span>Dimethicone, cyclomethicone, cyclopentasiloxane</span></li>
+      <li><b>PEG emulsifiers</b><span>PEG-100 stearate, Ceteareth-20, anything with “PEG” or “-eth”</span></li>
+      <li><b>Mineral oil &amp; petrolatum</b><span>Mineral oil, paraffinum liquidum, petrolatum, petroleum jelly</span></li>
+      <li><b>Synthetic fragrance</b><span>Fragrance, parfum, aroma</span></li>
+      <li><b>Fragrance allergens</b><span>Linalool, limonene, citronellol, geraniol, hexyl cinnamal</span></li>
+      <li><b>Parabens &amp; phenoxyethanol</b><span>Methylparaben, propylparaben, butylparaben, phenoxyethanol</span></li>
+      <li><b>Formaldehyde releasers</b><span>DMDM hydantoin, imidazolidinyl urea, diazolidinyl urea, quaternium-15</span></li>
+      <li><b>Isothiazolinones</b><span>Methylisothiazolinone, methylchloroisothiazolinone</span></li>
+      <li><b>BHT &amp; BHA</b><span>Butylated hydroxytoluene, butylated hydroxyanisole</span></li>
+      <li><b>Propylene glycol &amp; butylene glycol</b><span>Propylene glycol, butylene glycol</span></li>
+      <li><b>EDTA</b><span>Disodium EDTA, tetrasodium EDTA</span></li>
+      <li><b>Synthetic dyes</b><span>FD&amp;C or D&amp;C colors, CI numbers</span></li>
+    </ul>
+    <p class="finetext" style="max-width:70ch;margin-top:26px">A label reader, not a safety rating. Everything it flags is legal in cosmetics at permitted levels. It shows the ingredients we choose to leave out of our own creams, and why. If you have a skin condition or a known allergy, ask a dermatologist.</p>
+  </div>
+</section>
+
+<section class="section--tight">
+  <div class="wrap" style="max-width:860px">
+    <p class="eyebrow">Reading a label</p>
+    <h2>Quick answers</h2>
+    <div class="acc" style="margin-top:30px">
+      <details class="acc__item"><summary class="acc__btn">How can I tell if a lotion has silicones?<span class="ico">+</span></summary><div class="acc__panel"><p>Look for names ending in “-methicone” or “-siloxane”, such as dimethicone, amodimethicone or cyclopentasiloxane. Silica is a mineral, not a silicone.</p></div></details>
+      <details class="acc__item"><summary class="acc__btn">How do I spot PEGs on a label?<span class="ico">+</span></summary><div class="acc__panel"><p>Look for “PEG-” followed by a number, “polysorbate”, or names with “-eth-” and a number, such as ceteareth-20 or laureth-4. These are made with ethylene oxide.</p></div></details>
+      <details class="acc__item"><summary class="acc__btn">What does “fragrance” or “parfum” mean on a label?<span class="ico">+</span></summary><div class="acc__panel"><p>It is one word that can stand for a whole blend of scent chemicals, because U.S. labels may list the blend simply as “fragrance”. Names like linalool, limonene and citronellol are individual scent chemicals that EU rules require brands to list.</p></div></details>
+      <details class="acc__item"><summary class="acc__btn">Does a flagged ingredient mean a product is unsafe?<span class="ico">+</span></summary><div class="acc__panel"><p>No. Everything the checker flags is legal in cosmetics at permitted levels. It shows the ingredients we choose to leave out of our creams, and why. If you have a skin condition or allergy, ask a dermatologist.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="section--tight dark lc-shop">
+  <div class="wrap lc-shop__in">
+    <div>
+      <p class="eyebrow">Our own creams</p>
+      <h2>We ran ours through it too.</h2>
+      <p class="lede">N° 333 comes back with nothing flagged. Crème Calme flags one ingredient, a little phenoxyethanol carried in by its ceramide complex, and we show it. Try both above.</p>
+    </div>
+    <div class="lc-shop__cards">
+      <a class="lc-shop__card" href="/products/creme-essentielle-333"><img src="/img/new/packshot-700.webp" alt="" width="700" height="700" loading="lazy"><span>La Crème Essentielle N° 333</span><small>Hand &amp; body · $50</small></a>
+      <a class="lc-shop__card" href="/products/la-creme-calme"><img src="/img/new/calme-marble-700.webp" alt="" width="700" height="868" loading="lazy"><span>La Crème Calme</span><small>Face · $50</small></a>
+    </div>
+  </div>
+</section>
+<script type="application/json" id="lc-data">{"families":{"silicones":{"name":"Silicones","what":"Synthetic polymers made from silicon and oxygen. They are made in a factory and do not come from plants.","concern":"The silky feel is a coating. Silicones sit on top of skin and add nothing to it, so the softness washes off with them. They also do not break down in nature. The EU is restricting three common ones (D4, D5 and D6) in cosmetics because they build up in the environment, and it classifies D4 as suspected of harming fertility. Dimethicone itself is considered safe on skin. We leave silicones out because we want softness that comes from oils your skin can actually use.","short":"They feel silky by coating skin, add nothing to it, and do not break down in nature.","ours":"Hemisqualane (a light oil from sugarcane), isoamyl laurate and coco-caprylate (light oils made from plant fatty acids)","examples":"Dimethicone, cyclomethicone, cyclopentasiloxane","link":"silicones"},"peg":{"name":"PEG emulsifiers","what":"Emulsifiers made by reacting ingredients with ethylene oxide, a petroleum-based gas.","concern":"That manufacturing step can leave behind traces of 1,4-dioxane, which the U.S. EPA calls a likely human carcinogen. It never appears on a label because it is a by-product, not an ingredient. Careful makers remove most of it, and New York State now limits it by law. We would rather use an emulsifier that never involves it.","short":"They are made with ethylene oxide, a process that can leave traces of 1,4-dioxane, a likely carcinogen.","ours":"Montanov 202, an emulsifier made from plant fatty alcohols and sugar","examples":"PEG-100 stearate, Ceteareth-20, anything with “PEG” or “-eth”","link":"peg"},"mineraloil":{"name":"Mineral oil & petrolatum","what":"Oils and jellies refined from crude oil.","concern":"They only form a film. Mineral oil has no fatty acids or vitamins, so it seals skin without feeding it, and many people find it heavy and greasy. It comes from petroleum, which is not renewable. Cosmetic grades are highly refined and considered safe, but quality depends on that refining: the EU allows petrolatum only when its full refining history is known, because poorly refined grades can carry impurities. Plant oils seal moisture in and bring fatty acids your skin uses.","short":"They come from crude oil and only sit on top of skin, sealing it without feeding it.","ours":"Olive squalane, shea butter, castor oil, sunflower oil and jojoba oil","examples":"Mineral oil, paraffinum liquidum, petrolatum, petroleum jelly","link":"mineraloil"},"fragrance":{"name":"Synthetic fragrance","what":"A scent blend. One word on the label can stand for dozens of separate chemicals.","concern":"Fragrance is one of the most common causes of skin allergy from cosmetics. And because U.S. labels may list the whole blend as the single word “fragrance”, you cannot see what is in it. We use none, and no masking scent either, so every single thing in the jar is named.","short":"It is a leading cause of skin allergy from cosmetics, and one word can hide dozens of unnamed chemicals.","ours":"Nothing. The creams are fragrance-free, not masked","examples":"Fragrance, parfum, aroma","link":"fragrance"},"allergens":{"name":"Fragrance allergens","what":"Single scent chemicals. They usually come from added fragrance or essential oils, and some plant extracts carry them too.","concern":"EU rules require brands to name these on the label because they are common causes of skin allergy. Seeing them means the product contains scent chemicals, even when they come from plants. We add no fragrance and no essential oils.","short":"Scent chemicals that EU rules make brands name, because they commonly cause skin allergy.","ours":"Nothing. The creams are fragrance-free, with no essential oils","examples":"Linalool, limonene, citronellol, geraniol, hexyl cinnamal","link":null},"parabens":{"name":"Parabens & phenoxyethanol","what":"Synthetic preservatives. They stop bacteria and mold growing in a cream.","concern":"In lab studies some parabens act like a weak form of estrogen. The EU banned five parabens in 2014 and capped propylparaben and butylparaben at low levels. Phenoxyethanol is capped at 1% in the EU and can irritate sensitive skin. Regulators consider the permitted ones safe at those limits. We chose a fermentation-based preservation system for N° 333 so the question never comes up.","short":"Synthetic preservatives. Some parabens show weak hormone-like activity in lab studies, and the EU has banned or capped several.","ours":"Lactobacillus ferments, aspen bark extract and gluconolactone","examples":"Methylparaben, propylparaben, butylparaben, phenoxyethanol","link":"parabens"},"formaldehyde":{"name":"Formaldehyde releasers","what":"Preservatives that work by slowly releasing small amounts of formaldehyde into the product.","concern":"Formaldehyde is a well-known skin allergen, and people who react to it are usually told to avoid these preservatives too. In the EU, products that release more than a trace must carry the warning “releases formaldehyde”. We preserve with ferments instead.","short":"They keep a lotion fresh by slowly releasing formaldehyde, a well-known skin allergen.","ours":"Lactobacillus ferments, aspen bark extract and gluconolactone","examples":"DMDM hydantoin, imidazolidinyl urea, diazolidinyl urea, quaternium-15","link":null},"isothiazolinones":{"name":"Isothiazolinones","what":"Strong synthetic preservatives, often shortened to MI and MCI.","concern":"Methylisothiazolinone caused a wave of skin allergies in the 2010s. The American Contact Dermatitis Society named it Allergen of the Year in 2013, and the EU has since banned it in leave-on products such as lotions and creams.","short":"Strong preservatives behind a wave of skin allergies. The EU bans MI in leave-on products like lotions.","ours":"Lactobacillus ferments, aspen bark extract and gluconolactone","examples":"Methylisothiazolinone, methylchloroisothiazolinone","link":null},"bht":{"name":"BHT & BHA","what":"Synthetic antioxidants made from petroleum. They stop oils from going rancid.","concern":"The U.S. National Toxicology Program lists BHA as “reasonably anticipated to be a human carcinogen”, based on animal feeding studies, and the EU limits how much BHT a cosmetic may contain. Vitamin E does the same job.","short":"Synthetic antioxidants. U.S. health authorities list BHA as a possible carcinogen, and the EU caps BHT.","ours":"Vitamin E (tocopherol)","examples":"Butylated hydroxytoluene, butylated hydroxyanisole","link":"bht"},"glycols":{"name":"Propylene glycol & butylene glycol","what":"Moisture-attracting liquids, usually made from petroleum.","concern":"Propylene glycol is a known skin irritant and allergen for some people. The American Contact Dermatitis Society named it Allergen of the Year in 2018. Most people tolerate it well, but we prefer gentler options.","short":"Usually made from petroleum, and propylene glycol is a known irritant and allergen for some people.","ours":"Vegetable glycerin and propanediol","examples":"Propylene glycol, butylene glycol","link":"glycols"},"edta":{"name":"EDTA","what":"A synthetic ingredient that locks up metal traces so a formula does not spoil.","concern":"It is safe on skin, but it does not break down easily once it is rinsed away, so it lingers in rivers and lakes. Sodium phytate, from rice and corn bran, does the same job and biodegrades.","short":"It works, but it does not break down easily and lingers in waterways.","ours":"Sodium phytate, from rice and corn bran","examples":"Disodium EDTA, tetrasodium EDTA","link":"edta"},"dyes":{"name":"Synthetic dyes","what":"Colorants, most of them made from petroleum.","concern":"They do nothing for your skin. They are there only for looks, and they are one more thing sensitive skin can react to. Our cream is the color the ingredients make it.","short":"They are only for looks and do nothing for skin.","ours":"Nothing. The cream is the color its ingredients make it","examples":"FD&C or D&C colors, CI numbers","link":"dyes"}},"ours":{"aqua":"N° 333 and Crème Calme","c1315alkane":"N° 333 and Crème Calme","arachidylalcohol":"N° 333 and Crème Calme","behenylalcohol":"N° 333 and Crème Calme","arachidylglucoside":"N° 333 and Crème Calme","isoamyllaurate":"N° 333 and Crème Calme","lactobacillusferment":"N° 333 and Crème Calme","squalane":"N° 333 and Crème Calme","panthenol":"N° 333 and Crème Calme","propanediol":"N° 333 and Crème Calme","glycerin":"N° 333 and Crème Calme","cococaprylatecaprate":"N° 333 and Crème Calme","helianthusannuusseedoil":"N° 333 and Crème Calme","sunflowerseedoil":"N° 333 and Crème Calme","lactobacillus":"N° 333 and Crème Calme","cocosnuciferafruitextract":"N° 333 and Crème Calme","coconutfruitextract":"N° 333 and Crème Calme","ricinuscommunisseedoil":"N° 333 and Crème Calme","castorseedoil":"N° 333 and Crème Calme","simmondsiachinensisseedoil":"N° 333 and Crème Calme","jojobaseedoil":"N° 333 and Crème Calme","avenasativakerneloil":"N° 333 and Crème Calme","oatkerneloil":"N° 333 and Crème Calme","populustremuloidesbarkextract":"N° 333 and Crème Calme","butyrospermumparkiibutter":"N° 333","sheabutter":"N° 333","gluconolactone":"N° 333 and Crème Calme","sodiumpca":"N° 333 and Crème Calme","sclerotiumgum":"N° 333 and Crème Calme","tocopherol":"N° 333 and Crème Calme","hditrimethylolhexyllactonecrosspolymer":"N° 333 and Crème Calme","silica":"N° 333 and Crème Calme","sodiumhyaluronate":"N° 333 and Crème Calme","sodiumphytate":"N° 333 and Crème Calme","citricacid":"N° 333 and Crème Calme","rosacaninaseedoil":"Crème Calme","betaglucan":"Crème Calme","12hexanediol":"Crème Calme","pentyleneglycol":"Crème Calme","sodiumlauroyllactylate":"Crème Calme","ceramidenp":"Crème Calme","phenoxyethanol":"Crème Calme","ceramideap":"Crème Calme","phytosphingosine":"Crème Calme","cholesterol":"Crème Calme","ethylhexylglycerin":"Crème Calme","carbomer":"Crème Calme","xanthangum":"Crème Calme","ceramideeop":"Crème Calme","centellaasiaticaextract":"Crème Calme","allantoin":"Crème Calme","water":"N° 333 and Crème Calme","eau":"N° 333 and Crème Calme","glycerine":"N° 333 and Crème Calme"},"notes":{"parabens":{"when":"phenoxyethanol","text":"Our Crème Calme contains a small amount of phenoxyethanol. It comes in with the ceramide complex, which is supplied already preserved, and it is listed on the label. N° 333 contains none."}},"disclaimer":"A label reader, not a safety rating. Everything it flags is legal in cosmetics at permitted levels. It shows the ingredients we choose to leave out of our own creams, and why. If you have a skin condition or a known allergy, ask a dermatologist.","examples":{"typical":"Water, Glycerin, Mineral Oil, Petrolatum, Cetearyl Alcohol, Dimethicone, Glyceryl Stearate, PEG-100 Stearate, Isopropyl Palmitate, Cyclopentasiloxane, Stearic Acid, Carbomer, Triethanolamine, Fragrance, Disodium EDTA, Methylparaben, Propylparaben, DMDM Hydantoin, Linalool, Limonene","n333":"Aqua, C13-15 Alkane, Arachidyl Alcohol, Behenyl Alcohol, Arachidyl Glucoside, Isoamyl Laurate, Lactobacillus Ferment, Squalane, Panthenol, Propanediol, Glycerin, Coco-Caprylate/Caprate, Helianthus Annuus (Sunflower) Seed Oil, Lactobacillus, Cocos Nucifera (Coconut) Fruit Extract, Ricinus Communis (Castor) Seed Oil, Simmondsia Chinensis (Jojoba) Seed Oil, Avena Sativa (Oat) Kernel Oil, Populus Tremuloides Bark Extract, Butyrospermum Parkii (Shea) Butter, Gluconolactone, Sodium PCA, Sclerotium Gum, Tocopherol, HDI/Trimethylol Hexyllactone Crosspolymer, Silica, Sodium Hyaluronate, Sodium Phytate, Citric Acid","calme":"Aqua, Squalane, Arachidyl Alcohol, Behenyl Alcohol, Arachidyl Glucoside, Lactobacillus Ferment, C13-15 Alkane, Glycerin, Isoamyl Laurate, Lactobacillus, Cocos Nucifera (Coconut) Fruit Extract, Propanediol, Coco-Caprylate/Caprate, Panthenol, Rosa Canina Seed Oil, Ricinus Communis (Castor) Seed Oil, Simmondsia Chinensis (Jojoba) Seed Oil, Helianthus Annuus (Sunflower) Seed Oil, Populus Tremuloides Bark Extract, Avena Sativa (Oat) Kernel Oil, Gluconolactone, Sodium PCA, Sclerotium Gum, Beta Glucan, 1,2-Hexanediol, Pentylene Glycol, Sodium Lauroyl Lactylate, Ceramide NP, Phenoxyethanol, Ceramide AP, Phytosphingosine, Cholesterol, Ethylhexylglycerin, Carbomer, Xanthan Gum, Ceramide EOP, Centella Asiatica Extract, Tocopherol, HDI/Trimethylol Hexyllactone Crosspolymer, Silica, Sodium Hyaluronate, Allantoin, Sodium Phytate, Citric Acid"}}</script>
+<script src="/lc.js" defer></script>
+
+</main>
+<!-- shell:footer -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <p class="foot__brand"><span class="dots">∴</span> TRISÈVE</p>
+        <p style="font-size:.9rem;max-width:34ch">Clean luxury skincare, formulated in the open. A brand of OMNIA WORKS LLC — Newport Beach, California.</p>
+      </div>
+      <div>
+        <h5>Shop</h5>
+        <a href="/products/creme-essentielle-333">La Crème Essentielle N° 333</a>
+        <a href="/products/la-creme-calme">La Crème Calme</a>
+      </div>
+      <div>
+        <h5>House</h5>
+        <a href="/ingredients">Ingredients &amp; standards</a>
+        <a href="/lotion-checker">Lotion checker</a>
+        <a href="/the-bench">Our story</a>
+        <a href="/faq">FAQ</a>
+      </div>
+      <div>
+        <h5>Legal</h5>
+        <a href="/legal/privacy">Privacy policy</a>
+        <a href="/legal/terms">Terms of service</a>
+        <a href="/legal/shipping-returns">Shipping &amp; returns</a>
+        <a href="/legal/accessibility">Accessibility</a>
+      </div>
+    </div>
+    <div class="foot__legal">
+      <span>© <span data-year>2026</span> OMNIA WORKS LLC. All rights reserved.</span>
+      <span>Our products are cosmetics, not medicine.</span>
+      <span><a data-email href="#" style="display:inline"></a></span>
+    </div>
+  </div>
+</footer>
+<!-- /shell:footer -->
+<script src="/site.js" defer></script>
+</body>
+</html>

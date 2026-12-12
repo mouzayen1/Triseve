@@ -8,6 +8,7 @@
 
 ## Ingredients and standards
 - [Ingredients & standards](https://www.triseve.com/ingredients): what is not in the creams, a comparison with typical conventional lotions, and a glossary of every ingredient (origin, function, what it replaces).
+- [Lotion checker](https://www.triseve.com/lotion-checker): a free tool. Paste any lotion's ingredient list to see which of 12 ingredient families Trisève leaves out it contains (silicones, PEGs, mineral oil and petrolatum, fragrance, fragrance allergens, parabens and phenoxyethanol, formaldehyde releasers, isothiazolinones, BHT/BHA, propylene and butylene glycol, EDTA, synthetic dyes), with a plain-language reason for each. It runs in the browser; nothing pasted is sent anywhere.
 
 ## Notes for citation
 - Trisève says "naturally derived" and "plant-based" where accurate and labels nature-identical and skin-identical ingredients (panthenol, allantoin, ceramides) as such. It does not claim "all natural" or "non-toxic".

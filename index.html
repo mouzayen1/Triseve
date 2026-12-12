@@ -18,7 +18,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/marcellus.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="/img/new/jar-box-hero.jpg">
+<link rel="preload" as="image" href="/img/new/hero-desert-m.webp" media="(max-width:760px)">
+<link rel="preload" as="image" imagesrcset="/img/new/hero-desert-1400.webp 1400w, /img/new/hero-desert-2400.webp 2400w" imagesizes="100vw" media="(min-width:761px)">
 <link rel="stylesheet" href="/styles.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -39,6 +40,7 @@
       <a href="/products/creme-essentielle-333">N° 333</a>
       <a href="/products/la-creme-calme">Crème Calme</a>
       <a href="/ingredients">Ingredients</a>
+      <a href="/lotion-checker">Lotion checker</a>
       <a href="/the-bench">Our story</a>
     </nav>
     <a class="top__cta" href="/#shop" data-bag>Shop</a>
@@ -48,18 +50,21 @@
 <main id="main">
 
 <!-- ============ HERO ============ -->
-<section class="hero2" aria-label="Trisève">
-  <div class="hero2__text">
-    <p class="eyebrow">Trisève · clean luxury skincare · California</p>
-    <h1>Skincare you can read.</h1>
-    <p class="lede" style="margin-top:18px">Silicone-free, fragrance-free creams formulated in small batches. Every ingredient explained in plain English, every source named, nothing hidden behind “fragrance.”</p>
-    <div class="hero2__cta">
-      <a class="btn" href="/products/creme-essentielle-333">Shop N° 333 — $50</a>
-      <a class="btn btn--ghost" href="/ingredients">Read the ingredients</a>
+<section class="hero3" aria-label="Trisève">
+  <picture class="hero3__media">
+    <source media="(max-width:760px)" srcset="/img/new/hero-desert-m.webp" width="1080" height="1350">
+    <img src="/img/new/hero-desert-1400.webp" srcset="/img/new/hero-desert-1400.webp 1400w, /img/new/hero-desert-2400.webp 2400w" sizes="100vw" alt="La Crème Essentielle N° 333 on a sunlit stone ledge beside an olive sprig, desert dunes behind" width="1400" height="940" fetchpriority="high">
+  </picture>
+  <div class="hero3__in">
+    <div class="hero3__text">
+      <p class="eyebrow">Trisève · clean luxury skincare · California</p>
+      <h1>Skincare you can read.</h1>
+      <p class="lede">Silicone-free, fragrance-free creams made in small batches. Every ingredient explained in plain English, every source named, nothing hidden behind “fragrance.”</p>
+      <div class="hero3__cta">
+        <a class="btn" href="/products/creme-essentielle-333">Shop N° 333 — $50</a>
+        <a class="btn btn--ghost" href="/lotion-checker">Check your lotion</a>
+      </div>
     </div>
-  </div>
-  <div class="hero2__img">
-    <img src="/img/new/jar-box-hero.jpg" alt="La Crème Essentielle N° 333: a cream-colored 50 g jar with gold lettering beside its box" width="1080" height="1080" fetchpriority="high">
   </div>
 </section>
 
@@ -76,8 +81,9 @@
 
     <div class="cards cards--2 rv">
       <article class="card">
-        <a class="card__sq" href="/products/creme-essentielle-333" aria-label="La Crème Essentielle N° 333">
-          <img src="/img/new/jar-box-hero.jpg" alt="La Crème Essentielle N° 333 hand and body cream, 50 g jar and box" width="1080" height="1080" loading="lazy">
+        <a class="card__sq card__sq--45" href="/products/creme-essentielle-333" aria-label="La Crème Essentielle N° 333">
+          <img src="/img/new/poolside-700.webp" srcset="/img/new/poolside-700.webp 700w, /img/new/poolside-1200.webp 1200w" sizes="(max-width:960px) 100vw, 50vw" alt="La Crème Essentielle N° 333 at the edge of a pool, beside an olive sprig" width="1200" height="1490" loading="lazy">
+          <img class="card__alt" src="/img/new/packshot-700.webp" srcset="/img/new/packshot-700.webp 700w, /img/new/packshot-1200.webp 1200w" sizes="(max-width:960px) 100vw, 50vw" alt="" width="1200" height="1200" loading="lazy">
         </a>
         <div class="card__body">
           <span class="card__kind">Hand &amp; body · the original</span>
@@ -92,8 +98,9 @@
       </article>
 
       <article class="card">
-        <a class="card__sq" href="/products/la-creme-calme" aria-label="La Crème Calme">
-          <div class="ph" role="img" aria-label="La Crème Calme — photography coming"><span class="dots">∴</span><b>TRISÈVE</b><i>La Crème Calme</i></div>
+        <a class="card__sq card__sq--45" href="/products/la-creme-calme" aria-label="La Crème Calme">
+          <img src="/img/new/hammam-700.webp" srcset="/img/new/hammam-700.webp 700w, /img/new/hammam-1200.webp 1200w" sizes="(max-width:960px) 100vw, 50vw" alt="La Crème Calme on black marble beside a brass bowl, with steam rising" width="1200" height="1490" loading="lazy">
+          <img class="card__alt" src="/img/new/calme-press-700.webp" srcset="/img/new/calme-press-700.webp 700w, /img/new/calme-press-1200.webp 1200w" sizes="(max-width:960px) 100vw, 50vw" alt="" width="1200" height="1490" loading="lazy">
         </a>
         <div class="card__body">
           <span class="card__kind">Face · everyday comfort</span>
@@ -110,6 +117,54 @@
   </div>
 </section>
 
+<!-- ============ LOTION CHECKER TEASER ============ -->
+<section class="section lc-tease" aria-labelledby="lc-tease-h">
+  <div class="wrap lc-tease__in">
+    <div class="rv">
+      <p class="eyebrow">New · Lotion checker</p>
+      <h2 id="lc-tease-h">What’s really in the lotion you own?</h2>
+      <p class="lede">Paste its ingredient list. We’ll flag the silicones, PEGs, mineral oil and fragrance, and explain each one in plain words. It takes ten seconds, and nothing you paste is sent anywhere.</p>
+      <form class="lc-mini" data-lc-go>
+        <label class="skip" for="lc-mini-in">Ingredient list</label>
+        <textarea id="lc-mini-in" rows="3" spellcheck="false" autocapitalize="off" placeholder="Paste an ingredient list…"></textarea>
+        <div class="lc-mini__row">
+          <button class="btn" type="submit">Check it</button>
+          <a class="lc-mini__eg" href="/lotion-checker#example">or see an example</a>
+        </div>
+      </form>
+    </div>
+    <a class="lc-demo rv" href="/lotion-checker#example" aria-label="See this example in the lotion checker">
+      <span class="lc-demo__head"><span>Example · a typical drugstore lotion</span><span class="lc-demo__dot" aria-hidden="true"></span></span>
+      <span class="lc-demo__label">Water, Glycerin, <mark>Mineral Oil</mark>, <mark>Petrolatum</mark>, Cetearyl Alcohol, <mark>Dimethicone</mark>, Glyceryl Stearate, <mark>PEG-100 Stearate</mark>, Isopropyl Palmitate, <mark>Cyclopentasiloxane</mark>, Stearic Acid, Carbomer, Triethanolamine, <mark>Fragrance</mark>, <mark>Disodium EDTA</mark>, <mark>Methylparaben</mark>, <mark>Propylparaben</mark>, <mark>DMDM Hydantoin</mark>, <mark>Linalool</mark>, <mark>Limonene</mark></span>
+      <span class="lc-demo__foot"><b>12</b><span>of 20 ingredients flagged, from 8 families we leave out</span></span>
+    </a>
+  </div>
+</section>
+
+<!-- ============ MOMENTS ============ -->
+<section class="section--tight moments" aria-label="Trisève in the day">
+  <div class="wrap">
+    <div class="moments__head">
+      <p class="eyebrow">Every day, all day</p>
+      <h2>Made to live on the counter, not in a drawer.</h2>
+    </div>
+  </div>
+  <div class="moments__row">
+    <a class="moment rv" href="/products/creme-essentielle-333">
+      <video muted loop playsinline preload="none" poster="/media/pool-poster.jpg" aria-label="N° 333 at the edge of a pool, light moving on the water"><source src="/media/pool.mp4" type="video/mp4"></video>
+      <span class="moment__cap"><b>Poolside</b>N° 333 · for hands &amp; body</span>
+    </a>
+    <a class="moment rv" href="/products/creme-essentielle-333">
+      <img src="/img/new/held-700.webp" srcset="/img/new/held-700.webp 700w, /img/new/held-1200.webp 1200w" sizes="(max-width:760px) 82vw, 33vw" alt="A hand holding the N° 333 jar up to the sun against a white wall" width="1200" height="1490" loading="lazy">
+      <span class="moment__cap"><b>Midday</b>N° 333 · absorbs in about a minute</span>
+    </a>
+    <a class="moment rv" href="/products/la-creme-calme">
+      <video muted loop playsinline preload="none" poster="/media/hammam-poster.jpg" aria-label="La Crème Calme on black marble as steam drifts past"><source src="/media/hammam.mp4" type="video/mp4"></video>
+      <span class="moment__cap"><b>After the steam</b>Crème Calme · for face</span>
+    </a>
+  </div>
+</section>
+
 <!-- ============ FORMULATED IN THE OPEN ============ -->
 <section class="section dark">
   <div class="wrap split">
@@ -121,30 +176,63 @@
     </div>
     <div class="rv">
       <div class="leave">
-        <div class="leave__item"><h4>Silicones</h4><p>Borrowed slip. Ours comes from a sugarcane-derived alkane and plant-derived esters.</p></div>
-        <div class="leave__item"><h4>PEG emulsifiers</h4><p>Our emulsifier is a pair of plant fatty alcohols and a glucose-derived surfactant.</p></div>
+        <div class="leave__item"><h4>Silicones</h4><p>The silky glide comes from a light oil made from sugarcane and oils made from plant fatty acids.</p></div>
+        <div class="leave__item"><h4>PEG emulsifiers</h4><p>Our emulsifier is made from plant fatty alcohols and sugar.</p></div>
         <div class="leave__item"><h4>Synthetic fragrance</h4><p>Nothing hidden behind one word. We name everything.</p></div>
-        <div class="leave__item"><h4>Mineral oil &amp; petrolatum</h4><p>Squalane, shea and plant oils do the sealing instead.</p></div>
+        <div class="leave__item"><h4>Mineral oil &amp; petrolatum</h4><p>Olive squalane, shea and plant oils do the sealing instead.</p></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IN THE PICTURE ============ -->
+<section class="section--tight inphoto">
+  <div class="wrap">
+    <p class="eyebrow">No props for show</p>
+    <h2>Every ingredient in the picture is in the jar.</h2>
+    <div class="inphoto__grid">
+      <figure class="inphoto__fig rv">
+        <a href="/products/creme-essentielle-333"><img src="/img/new/zellige-700.webp" srcset="/img/new/zellige-700.webp 700w, /img/new/zellige-1200.webp 1200w" sizes="(max-width:720px) 100vw, 50vw" alt="N° 333 on blue and white tiles with oats, sunflower petals, shea butter, a dropper of oil and an olive branch" width="1200" height="1490" loading="lazy"></a>
+        <figcaption><b>N° 333</b><ul class="inphoto__key"><li><span>Oats</span>oat kernel oil</li><li><span>Sunflower</span>sunflower seed oil</li><li><span>Shea</span>shea butter</li><li><span>Olive</span>olive squalane</li><li><span>The oil</span>jojoba and castor oils</li></ul></figcaption>
+      </figure>
+      <figure class="inphoto__fig rv">
+        <a href="/products/la-creme-calme"><img src="/img/new/calme-marble-700.webp" srcset="/img/new/calme-marble-700.webp 700w, /img/new/calme-marble-1200.webp 1200w" sizes="(max-width:720px) 100vw, 50vw" alt="La Crème Calme open on green marble with centella leaves, rosehips, olive leaves, jojoba seeds, oats and coconut" width="1200" height="1490" loading="lazy"></a>
+        <figcaption><b>Crème Calme</b><ul class="inphoto__key"><li><span>Centella</span>centella extract</li><li><span>Rosehips</span>rosehip seed oil</li><li><span>Jojoba</span>jojoba oil</li><li><span>Oats</span>oat kernel oil</li><li><span>Olive</span>olive squalane</li><li><span>Coconut</span>coconut fruit extract, in our ferment preservative</li></ul></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW TO ============ -->
+<section class="section howto">
+  <div class="wrap howto__in">
+    <div class="howto__media rv">
+      <video muted loop playsinline preload="none" poster="/media/how-to-poster.jpg" aria-label="Hands smoothing N° 333 over the back of one hand at a sunny desk"><source src="/media/how-to.mp4" type="video/mp4"></video>
+    </div>
+    <div class="rv">
+      <p class="eyebrow">How to use N° 333</p>
+      <h2>Warm. Press. Go.</h2>
+      <ol class="howto__steps">
+        <li><b>Warm</b>A pea-sized amount for hands, more for body. Warm it for a second between your palms.</li>
+        <li><b>Press</b>Press it into skin rather than rubbing. It works best on slightly damp skin, right after washing.</li>
+        <li><b>Go</b>It absorbs in about a minute. No greasy handshake, no film on your phone screen.</li>
+      </ol>
+      <a class="btn" href="/products/creme-essentielle-333">Shop N° 333 — $50</a>
     </div>
   </div>
 </section>
 
 <!-- ============ STORY ============ -->
 <section class="section">
-  <div class="wrap split">
+  <div class="wrap split story">
     <div class="rv">
       <p class="eyebrow">The bench</p>
       <h2>It didn’t start in a boardroom.</h2>
       <p class="lede" style="margin-top:18px">Trisève started at a formulator’s bench: ingredients weighed by the gram, the same cream remade batch after batch until it was genuinely clean <em>and</em> effective <em>and</em> a pleasure to use. The whole line grew outward from that one formula: N° 333.</p>
       <a class="btn btn--ghost" href="/the-bench" style="margin-top:14px">Our story</a>
     </div>
-    <div class="rv">
-      <div class="stat3" style="margin-top:0">
-        <div><span class="n">2</span><span class="l">Creams, both formulas published</span></div>
-        <div><span class="n">0</span><span class="l">Silicones</span></div>
-        <div><span class="n">0</span><span class="l">Hidden behind “fragrance”</span></div>
-      </div>
+    <div class="rv story__img">
+      <img src="/img/new/duo-1000.webp" srcset="/img/new/duo-1000.webp 1000w, /img/new/duo-2000.webp 2000w" sizes="(max-width:960px) 100vw, 58vw" alt="La Crème Essentielle N° 333 and La Crème Calme side by side on travertine, with an olive sprig and a centella leaf" width="1000" height="558" loading="lazy">
     </div>
   </div>
 </section>
@@ -184,6 +272,7 @@
       <div>
         <h5>House</h5>
         <a href="/ingredients">Ingredients &amp; standards</a>
+        <a href="/lotion-checker">Lotion checker</a>
         <a href="/the-bench">Our story</a>
         <a href="/faq">FAQ</a>
       </div>

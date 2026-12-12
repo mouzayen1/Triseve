@@ -66,30 +66,53 @@
     });
   });
 
-  /* ----- PDP gallery ----- */
+  /* ----- PDP gallery: thumbnails swap the large view (photo or muted loop) ----- */
   var gmain = document.getElementById("g-main");
   if (gmain) {
-    document.querySelectorAll(".gallery__thumbs button").forEach(function (btn) {
+    var thumbs = document.querySelectorAll(".gallery__thumbs button");
+    thumbs.forEach(function (btn) {
       btn.addEventListener("click", function () {
-        document.querySelectorAll(".gallery__thumbs button").forEach(function (b) { b.removeAttribute("aria-current"); });
+        if (btn.getAttribute("aria-current")) return;
+        thumbs.forEach(function (b) { b.removeAttribute("aria-current"); });
         btn.setAttribute("aria-current", "true");
         var type = btn.getAttribute("data-type");
-        var src = btn.getAttribute("data-src");
-        var poster = btn.getAttribute("data-poster") || "";
-        var alt = btn.getAttribute("aria-label") || "";
+        var label = (btn.getAttribute("aria-label") || "").replace(/^Video: /, "");
+        var node;
         if (type === "video") {
-          gmain.innerHTML = '<video muted loop playsinline autoplay poster="' + poster + '" aria-label="' + alt + '"><source src="' + src + '" type="video/mp4"></video>';
-          var v = gmain.querySelector("video");
-          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) v.removeAttribute("autoplay");
-          else v.play().catch(function () {});
-        } else if (type === "jar") {
-          gmain.innerHTML = '<img class="g-jar" src="' + src + '" alt="' + alt + '">';
+          node = document.createElement("video");
+          node.muted = true; node.loop = true; node.playsInline = true;
+          node.setAttribute("muted", ""); node.setAttribute("playsinline", "");
+          node.poster = btn.getAttribute("data-poster") || "";
+          node.setAttribute("aria-label", label);
+          var s = document.createElement("source");
+          s.src = btn.getAttribute("data-src"); s.type = "video/mp4";
+          node.appendChild(s);
+          node.addEventListener("click", function () { if (node.paused) node.play().catch(function () {}); else node.pause(); });
         } else {
-          gmain.innerHTML = '<img src="' + src + '" alt="' + alt + '">';
+          node = document.createElement("img");
+          node.className = "g-photo";
+          var set = btn.getAttribute("data-srcset");
+          if (set) { node.srcset = set; node.sizes = "(max-width:960px) 100vw, 56vw"; }
+          node.src = btn.getAttribute("data-src");
+          node.alt = label;
+          var pos = btn.getAttribute("data-pos");
+          if (pos) node.style.objectPosition = pos;
         }
+        gmain.textContent = "";
+        gmain.appendChild(node);
+        if (type === "video" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) node.play().catch(function () {});
       });
     });
   }
+
+  /* ----- homepage mini lotion checker: hand the pasted list to /lotion-checker (kept in the URL hash, never sent) ----- */
+  document.querySelectorAll("form[data-lc-go]").forEach(function (f) {
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var t = (f.querySelector("textarea").value || "").trim();
+      window.location.href = "/lotion-checker" + (t ? "#l=" + encodeURIComponent(t) : "");
+    });
+  });
 
   /* ----- lazy-play below-fold videos; respect reduced motion ----- */
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

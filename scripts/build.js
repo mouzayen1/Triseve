@@ -11,15 +11,10 @@ const cp = require("child_process");
 const { ingredients, creams } = require("../data/ingredients.js");
 const { products, BASE } = require("../data/products.js");
 const avoid = require("../data/avoid.js");
+const checker = require("../data/checker.js");
+const LC = require("../lc.js");
+require("./test-checker.js"); // stops the build if a lotion-checker rule breaks
 const AVOID_ORDER = ["silicones", "mineraloil", "peg", "parabens", "fragrance", "bht", "glycols", "edta", "dyes"];
-/* "Instead of" line for one ingredient. cls = css class of the row; slug = cream page it renders on (or null). */
-function insteadOf(i, cls, slug) {
-  const a = i.avoid && avoid[i.avoid];
-  if (!a) return "";
-  // Calme carries phenoxyethanol via its ceramide complex, so the paraben/phenoxyethanol comparison is N° 333 only.
-  if (a.scope === "333" && slug === "la-creme-calme") return "";
-  return `<p class="${cls}"><b>Instead of</b> <a href="/ingredients#avoid-${i.avoid}">${esc(a.name)}</a>. ${esc(a.short)}</p>`;
-}
 
 const ROOT = path.resolve(__dirname, "..");
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -104,12 +99,41 @@ function dossierRows(c) {
   return c.order.map((id) => "      " + ingCard(id, c.slug, null)).join("\n");
 }
 
-function gallery(pr, c) {
-  if (pr.images.length) {
-    const main = pr.images[0];
-    return `<div class="gallery"><div class="gallery__main" id="g-main"><img class="g-photo" src="${main.src}" alt="${esc(main.alt)}" width="${main.w}" height="${main.h}"></div></div>`;
+/* Product gallery: one large view + a row of thumbnails (photos and short muted loops). */
+function mediaEl(m, main) {
+  if (m.type === "video") {
+    return `<video muted loop playsinline${main ? " autoplay" : ""} preload="${main ? "auto" : "none"}" poster="${m.poster}" aria-label="${esc(m.alt)}"><source src="${m.src}" type="video/mp4"></video>`;
   }
-  return `<div class="gallery"><div class="gallery__main" id="g-main"><div class="ph" role="img" aria-label="${esc(c.name)} — photography coming"><span class="dots">∴</span><b>TRISÈVE</b><i>${esc(c.name)}</i></div></div></div>`;
+  return `<img class="g-photo" src="${m.src}" srcset="${m.srcset}" sizes="(max-width:960px) 100vw, 56vw" alt="${esc(m.alt)}" width="${m.w}" height="${m.h}"${m.pos ? ` style="object-position:${m.pos}"` : ""}${main ? ' fetchpriority="high"' : ""}>`;
+}
+function gallery(pr, c) {
+  const list = pr.media || [];
+  if (!list.length) {
+    return `<div class="gallery"><div class="gallery__main" id="g-main"><div class="ph" role="img" aria-label="${esc(c.name)} — photography coming"><span class="dots">∴</span><b>TRISÈVE</b><i>${esc(c.name)}</i></div></div></div>`;
+  }
+  const thumbs = list.length < 2 ? "" : `<div class="gallery__thumbs">${list.map((m, i) =>
+    `<button type="button" data-type="${m.type}" data-src="${m.src}"${m.srcset ? ` data-srcset="${m.srcset}"` : ""}${m.poster ? ` data-poster="${m.poster}"` : ""}${m.pos ? ` data-pos="${m.pos}"` : ""} aria-label="${esc((m.type === "video" ? "Video: " : "") + m.alt)}"${i === 0 ? ' aria-current="true"' : ""}><img src="${m.thumb}" alt="" loading="lazy" width="120" height="120"></button>`).join("")}</div>`;
+  return `<div class="gallery"><div class="gallery__main" id="g-main">${mediaEl(list[0], true)}</div>${thumbs}</div>`;
+}
+
+/* "Every ingredient in the picture is in the jar": the two ingredient flat-lays, with what each prop is in the formula. */
+function inPhotoBand() {
+  const fig = (img, alt, name, href, key) => `      <figure class="inphoto__fig rv">
+        <a href="${href}"><img src="/img/new/${img}-700.webp" srcset="/img/new/${img}-700.webp 700w, /img/new/${img}-1200.webp 1200w" sizes="(max-width:720px) 100vw, 50vw" alt="${esc(alt)}" width="1200" height="1490" loading="lazy"></a>
+        <figcaption><b>${name}</b><ul class="inphoto__key">${key.map(([p, i]) => `<li><span>${esc(p)}</span>${esc(i)}</li>`).join("")}</ul></figcaption>
+      </figure>`;
+  return `<section class="section--tight inphoto">
+  <div class="wrap">
+    <p class="eyebrow">No props for show</p>
+    <h2>Every ingredient in the picture is in the jar.</h2>
+    <div class="inphoto__grid">
+${fig("zellige", "N° 333 on blue and white tiles with oats, sunflower petals, shea butter, a dropper of oil and an olive branch", "N° 333", "/products/creme-essentielle-333",
+  [["Oats", "oat kernel oil"], ["Sunflower", "sunflower seed oil"], ["Shea", "shea butter"], ["Olive", "olive squalane"], ["The oil", "jojoba and castor oils"]])}
+${fig("calme-marble", "La Crème Calme open on green marble with centella leaves, rosehips, olive leaves, jojoba seeds, oats and coconut", "Crème Calme", "/products/la-creme-calme",
+  [["Centella", "centella extract"], ["Rosehips", "rosehip seed oil"], ["Jojoba", "jojoba oil"], ["Oats", "oat kernel oil"], ["Olive", "olive squalane"], ["Coconut", "coconut fruit extract, in our ferment preservative"]])}
+    </div>
+  </div>
+</section>`;
 }
 
 function accordion(title, inner, open) {
@@ -132,7 +156,7 @@ function productPage(slug) {
         description: pr.lede,
         category: "Skincare > Moisturizers",
         size: `${c.sizeG} g (${c.sizeOz} oz)`,
-        image: pr.images.length ? pr.images.map((m) => BASE + m.src) : [BASE + "/img/new/og.jpg"],
+        image: (pr.media || []).some((m) => m.type === "image") ? pr.media.filter((m) => m.type === "image").map((m) => BASE + m.src) : [BASE + "/img/new/og.jpg"],
         additionalProperty: [{ "@type": "PropertyValue", name: "Ingredients (INCI)", value: decl }],
         offers: { "@type": "Offer", price: c.price.toFixed(2), priceCurrency: "USD", availability: "https://schema.org/InStock", url },
       },
@@ -205,6 +229,7 @@ function productPage(slug) {
 ${dossierRows(c)}
     </div>
     <p style="margin-top:26px;color:var(--ink-soft);font-size:.92rem">Questions about any ingredient? <a data-email href="#" style="text-decoration:underline"></a></p>
+    <a class="lc-xlink" href="/lotion-checker"><span>Lotion checker</span>Compare it with the lotion you use now →</a>
   </div>
 </section>
 
@@ -326,6 +351,8 @@ function ingredientsPage() {
   </div>
 </section>
 
+${inPhotoBand()}
+
 <section class="section dark" id="leave-out">
   <div class="wrap" style="max-width:980px">
     <p class="eyebrow">What we swapped</p>
@@ -342,6 +369,7 @@ ${AVOID_ORDER.map((k) => { const a = avoid[k]; return `      <details class="swa
       </details>`; }).join("\n")}
     </div>
     <p class="finetext" style="margin-top:22px;color:var(--bone-ink-soft)">These ingredients are legal and common. We leave them out by choice. Crème Calme’s ceramide complex comes already preserved, so that cream carries a small amount of phenoxyethanol.</p>
+    <a class="lc-xlink lc-xlink--dark" href="/lotion-checker"><span>Lotion checker</span>See which of these are in the lotion you own →</a>
   </div>
 </section>
 
@@ -388,6 +416,109 @@ ${faq.map(([q, a]) => "      " + accordion(esc(q), `<p>${esc(a)}</p>`)).join("\n
   write("ingredients/index.html", h);
 }
 
+/* ---------- /lotion-checker ---------- */
+function lotionCheckerPage() {
+  // Copy for every family the checker can flag: the swap-list families from avoid.js, the rest from checker.js.
+  const fams = {};
+  LC.ORDER.forEach((k) => {
+    const a = avoid[k], x = checker.families[k], src = a || x;
+    if (!src) throw new Error("lotion checker: no copy for family " + k);
+    fams[k] = { name: src.name, what: src.what, concern: src.concern, short: src.short, ours: src.ours, examples: src.examples, link: a ? k : null };
+  });
+  // Our own ingredient names, so a pasted label can show "in our creams too".
+  const short = { "creme-essentielle-333": "N° 333", "la-creme-calme": "Crème Calme" };
+  const sets = {};
+  slugs.forEach((s) => creams[s].order.forEach((id) => ingredients[id].decl.forEach((d) =>
+    LC.canonVariants(d).forEach((v) => (sets[v] = sets[v] || new Set()).add(short[s])))));
+  sets.water = sets.aqua; sets.eau = sets.aqua; sets.glycerine = sets.glycerin;
+  const ours = {};
+  Object.keys(sets).forEach((k) => (ours[k] = [...sets[k]].join(" and ")));
+
+  const data = {
+    families: fams, ours, notes: checker.notes, disclaimer: checker.disclaimer,
+    examples: { typical: checker.typical, n333: declaration(creams["creme-essentielle-333"]), calme: declaration(creams["la-creme-calme"]) },
+  };
+  const ld = {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "WebApplication", name: "Lotion checker", url: BASE + "/lotion-checker", applicationCategory: "UtilitiesApplication", operatingSystem: "Any",
+        browserRequirements: "Requires JavaScript", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+        description: "Paste any lotion's ingredient list to see the silicones, PEGs, mineral oil, fragrance and other ingredients Trisève leaves out, each explained in plain words." },
+      { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: BASE + "/" }, { "@type": "ListItem", position: 2, name: "Lotion checker", item: BASE + "/lotion-checker" }] },
+      { "@type": "FAQPage", mainEntity: checker.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+    ],
+  };
+  const card = (img, w, h, name, meta, href) => `<a class="lc-shop__card" href="${href}"><img src="/img/new/${img}-700.webp" alt="" width="${w}" height="${h}" loading="lazy"><span>${name}</span><small>${meta}</small></a>`;
+
+  let h = head({
+    title: "Lotion Checker: Silicones, PEGs or Fragrance in Your Lotion? | Trisève",
+    desc: "Paste the ingredient list from any lotion or cream. See the silicones, PEGs, mineral oil, fragrance and other ingredients we leave out, each explained in plain words. Free, and nothing you paste leaves your browser.",
+    p: "/lotion-checker", image: BASE + "/img/new/og-checker.jpg", ld,
+  });
+  h += `
+<section class="lc-hero" id="lc">
+  <div class="wrap lc-hero__in">
+    <div class="lc-hero__text">
+      <p class="eyebrow">Lotion checker · free</p>
+      <h1>What’s really in your lotion?</h1>
+      <p class="lede">Paste the ingredient list from any lotion or cream. We’ll point out the silicones, PEGs, mineral oil, fragrance and other shortcuts we leave out of ours, and explain each one in plain words.</p>
+    </div>
+    <form class="lc-form" id="lc-form" novalidate>
+      <label class="lc-form__label" for="lc-input">Ingredient list</label>
+      <textarea id="lc-input" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Paste it here, e.g. Water, Glycerin, Dimethicone, Fragrance…"></textarea>
+      <div class="lc-form__row">
+        <button class="btn" type="submit">Check my lotion</button>
+        <p class="lc-form__try">Or try <button type="button" data-lc-example="typical">a typical drugstore lotion</button>, <button type="button" data-lc-example="n333">N° 333</button> or <button type="button" data-lc-example="calme">Crème Calme</button></p>
+      </div>
+      <p class="lc-form__fine">It runs in your browser. Nothing you paste is sent to us or saved.</p>
+      <p class="lc-status" id="lc-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<section class="lc-results" id="lc-results" hidden aria-label="Results"></section>
+
+<section class="section--tight lc-what">
+  <div class="wrap">
+    <p class="eyebrow">What it looks for</p>
+    <h2>${LC.ORDER.length} ingredient families we leave out of our creams.</h2>
+    <ul class="lc-list">
+${LC.ORDER.map((k) => `      <li><b>${esc(fams[k].name)}</b><span>${esc(fams[k].examples)}</span></li>`).join("\n")}
+    </ul>
+    <p class="finetext" style="max-width:70ch;margin-top:26px">${esc(checker.disclaimer)}</p>
+  </div>
+</section>
+
+<section class="section--tight">
+  <div class="wrap" style="max-width:860px">
+    <p class="eyebrow">Reading a label</p>
+    <h2>Quick answers</h2>
+    <div class="acc" style="margin-top:30px">
+${checker.faq.map(([q, a]) => "      " + accordion(esc(q), `<p>${esc(a)}</p>`)).join("\n")}
+    </div>
+  </div>
+</section>
+
+<section class="section--tight dark lc-shop">
+  <div class="wrap lc-shop__in">
+    <div>
+      <p class="eyebrow">Our own creams</p>
+      <h2>We ran ours through it too.</h2>
+      <p class="lede">N° 333 comes back with nothing flagged. Crème Calme flags one ingredient, a little phenoxyethanol carried in by its ceramide complex, and we show it. Try both above.</p>
+    </div>
+    <div class="lc-shop__cards">
+      ${card("packshot", 700, 700, "La Crème Essentielle N° 333", "Hand &amp; body · $50", "/products/creme-essentielle-333")}
+      ${card("calme-marble", 700, 868, "La Crème Calme", "Face · $50", "/products/la-creme-calme")}
+    </div>
+  </div>
+</section>
+<script type="application/json" id="lc-data">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>
+<script src="/lc.js" defer></script>
+`;
+  h += tail;
+  write("lotion-checker/index.html", h);
+}
+
 /* ---------- checklist ---------- */
 function checklist() {
   console.log("\n=== PRE-LAUNCH VERIFICATION CHECKLIST (from data/ingredients.js) ===");
@@ -405,5 +536,6 @@ function checklist() {
 
 slugs.forEach(productPage);
 ingredientsPage();
+lotionCheckerPage();
 checklist();
 cp.execFileSync(process.execPath, [path.join(__dirname, "sync-shell.js")], { stdio: "inherit" });

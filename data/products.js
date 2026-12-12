@@ -4,6 +4,14 @@
  */
 const BASE = "https://www.triseve.com";
 
+/* Gallery media. Photos are WebP at 700 and 1200 px wide (img/new), videos are short muted loops (media/).
+   Every jar label in these was checked; images with misprinted labels are not used. */
+const pic = (name, alt, w, h, pos) => ({
+  type: "image", src: `/img/new/${name}-1200.webp`, srcset: `/img/new/${name}-700.webp 700w, /img/new/${name}-1200.webp 1200w`,
+  thumb: `/img/new/${name}-700.webp`, w, h, alt, pos,
+});
+const vid = (name, alt) => ({ type: "video", src: `/media/${name}.mp4`, poster: `/media/${name}-poster.jpg`, thumb: `/media/${name}-poster.jpg`, alt });
+
 const products = {
   "creme-essentielle-333": {
     title: "La Crème Essentielle N° 333 — Silicone-Free Hand & Body Cream | Trisève",
@@ -12,7 +20,16 @@ const products = {
     sub: "N° 333 · Hand & body cream",
     // Answer-first lede: quotable by search and AI assistants.
     lede: "La Crème Essentielle N° 333 is a silicone-free, fragrance-free hand and body cream in a 50 g (1.7 oz) jar. It is built on squalane, hyaluronic acid and panthenol in a PEG-free base, absorbs without a greasy film, and every ingredient is explained and sourced on this page.",
-    images: [{ src: "/img/new/jar-box-hero.jpg", alt: "La Crème Essentielle N° 333 hand and body cream: cream-colored 50 g jar beside its gold-foil box", w: 1080, h: 1080 }],
+    media: [
+      pic("packshot", "La Crème Essentielle N° 333 hand and body cream: cream-colored 50 g jar beside its gold-foil box", 1200, 1200),
+      { type: "image", src: "/img/new/hero-desert-1400.webp", srcset: "/img/new/hero-desert-1400.webp 1400w, /img/new/hero-desert-2400.webp 2400w",
+        thumb: "/img/new/hero-desert-m.webp", w: 1400, h: 940, pos: "68% 50%", alt: "N° 333 jar on a sunlit stone ledge beside an olive sprig, desert dunes behind" },
+      pic("zellige", "N° 333 on blue and white tiles with oats, sunflower petals, shea butter, oil and an olive branch: ingredients that are in the cream", 1200, 1490),
+      pic("swipe", "A swipe of N° 333 cream on pale stone beside the jar and an olive branch", 1200, 1200),
+      pic("held", "A hand holding the N° 333 jar up to the sun against a white wall", 1200, 1490),
+      vid("n333-loop", "N° 333 jar on stone as soft shadows move across it"),
+      vid("n333-texture", "Fingertips pressing into a dollop of N° 333 cream on travertine"),
+    ],
     quick: {
       good: "Dry hands, elbows and body",
       feels: "Silky, cushioned, soft-matte",
@@ -47,7 +64,15 @@ const products = {
     h1: "La Crème Calme",
     sub: "The calm · Face cream",
     lede: "La Crème Calme is a silicone-free, fragrance-free face cream in a 50 g (1.7 oz) jar. It is built on ceramides, beta-glucan and centella, with squalane, rosehip and jojoba oils, for everyday comfort. Every ingredient is explained and sourced on this page.",
-    images: [], // TODO: add Calme jar photography to /img/new and list it here
+    media: [
+      pic("calme-marble", "La Crème Calme open on dark green marble with centella leaves, rosehips, olive leaves, jojoba seeds, oats and coconut: ingredients that are in the cream", 1200, 1490),
+      pic("hammam", "La Crème Calme jar on black marble beside a brass bowl, with steam rising", 1200, 1490),
+      pic("calme-press", "Fingertips pressing into La Crème Calme beside the open jar, a centella leaf and rosehips", 1200, 1490),
+      { type: "image", src: "/img/new/duo-1000.webp", srcset: "/img/new/duo-1000.webp 1000w, /img/new/duo-2000.webp 2000w",
+        thumb: "/img/new/duo-1000.webp", w: 1000, h: 558, pos: "50% 50%", alt: "La Crème Calme and La Crème Essentielle N° 333 side by side on travertine" },
+      vid("hammam", "La Crème Calme on black marble as steam drifts past"),
+      vid("calme-texture", "Fingertips pressing into La Crème Calme cream on green stone"),
+    ],
     quick: {
       good: "Everyday face moisturizer for skin that feels dry or reactive",
       feels: "Light, silky cream that sets soft-matte",
