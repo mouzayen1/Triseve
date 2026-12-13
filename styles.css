@@ -28,6 +28,7 @@
    ============================================================ */
 
 :root{
+  color-scheme:only light;    /* designed light only: asks forced dark modes to leave the colours alone */
   /* v2 palette */
   --porcelain:#FBF6EF;        /* warm cream — matches the jar */
   --ivory:#F3EADD;

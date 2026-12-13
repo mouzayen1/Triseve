@@ -14,6 +14,7 @@ const avoid = require("../data/avoid.js");
 const checker = require("../data/checker.js");
 const inciCommon = require("../data/inci-common.js");
 const LC = require("../lc.js");
+const { stamp, COLOR_SCHEME } = require("./assets.js");
 require("./test-checker.js"); // stops the build if a lotion-checker rule breaks
 const CAMERA = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M8.6 5.5 7.1 7.5H4.6A1.6 1.6 0 0 0 3 9.1v8.8a1.6 1.6 0 0 0 1.6 1.6h14.8a1.6 1.6 0 0 0 1.6-1.6V9.1a1.6 1.6 0 0 0-1.6-1.6h-2.5l-1.5-2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><circle cx="12" cy="13.3" r="3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>`;
 const AVOID_ORDER = ["silicones", "mineraloil", "peg", "parabens", "fragrance", "bht", "glycols", "edta", "dyes"];
@@ -26,7 +27,7 @@ const slugs = Object.keys(creams);
 function write(rel, html) {
   const f = path.join(ROOT, rel);
   fs.mkdirSync(path.dirname(f), { recursive: true });
-  fs.writeFileSync(f, html);
+  fs.writeFileSync(f, rel.endsWith(".html") ? stamp(html) : html);
   console.log("wrote", rel);
 }
 
@@ -52,6 +53,7 @@ function head({ title, desc, p, image, ld }) {
 <meta property="og:image" content="${img}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FBF6EF">
+${COLOR_SCHEME}
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">

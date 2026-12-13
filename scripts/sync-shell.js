@@ -8,12 +8,14 @@
  *   <!-- shell:footer --> ... <!-- /shell:footer -->
  * First run on an unmarked page injects the markers around the existing blocks.
  * The nav link matching the current page gets aria-current="page".
+ * It also stamps the CSS/JS links with a version and adds the light-only colour tag (see assets.js).
  */
 const fs = require("fs");
 const path = require("path");
+const { stamp, lightOnly } = require("./assets.js");
 
 const ROOT = path.resolve(__dirname, "..");
-const SKIP_DIRS = new Set([".git", "node_modules", "partials", "scripts", "brand", "img", "media", "fonts"]);
+const SKIP_DIRS = new Set([".git", "node_modules", "partials", "scripts", "brand", "img", "media", "fonts", "_internal", "vendor"]);
 const SKIP_FILES = new Set(["ternaire-preview.html"]);
 
 const top = fs.readFileSync(path.join(ROOT, "partials", "top.html"), "utf8").trim();
@@ -55,6 +57,7 @@ for (const file of walk(ROOT)) {
   } else {
     s = s.replace(/<footer class="foot">[\s\S]*?<\/footer>/, () => footBlock);
   }
+  s = stamp(lightOnly(s));
   if (s !== before) { fs.writeFileSync(file, s); changed++; console.log("updated", path.relative(ROOT, file)); }
 }
 console.log(changed + " file(s) updated");
